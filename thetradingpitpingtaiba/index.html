@@ -1,0 +1,883 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>thetradingpit平台_量化交易策略社区_thetradingpit平台行情工具</title>
+<meta name="description" content="thetradingpit平台是一个面向量化交易者的策略分享与行情分析社区，提供交易策略库、实时行情工具、资金管理方案与实战复盘内容，帮助交易者建立稳定可验证的交易体系。">
+<meta name="keywords" content="thetradingpit平台,量化交易策略,行情分析工具,交易复盘,资金管理">
+<meta name="author" content="thetradingpit平台">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://www.thetradingpit.example/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="thetradingpit平台_量化交易策略社区">
+<meta property="og:description" content="thetradingpit平台汇聚量化交易策略、行情工具与实战复盘，助力交易者构建可验证的交易体系。">
+<meta property="og:locale" content="zh_CN">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  "name": "thetradingpit平台",
+  "url": "https://www.thetradingpit.example/",
+  "description": "thetradingpit平台是面向量化交易者的策略分享与行情分析社区。",
+  "foundingDate": "2019-04-18",
+  "areaServed": "CN",
+  "knowsAbout": ["量化交易策略","行情分析","资金管理","交易复盘"],
+  "sameAs": ["https://www.thetradingpit.example/about"]
+}
+</script>
+<style>
+:root{
+  --brand:#1c4f8a;
+  --brand-2:#2f7fd1;
+  --brand-soft:#e8f1fb;
+  --accent:#c8873c;
+  --accent-soft:#fbf1e4;
+  --ink:#1a2331;
+  --ink-2:#43536b;
+  --line:#dbe4ef;
+  --bg:#f5f8fc;
+  --white:#ffffff;
+  --radius:14px;
+  --shadow:0 10px 30px rgba(28,79,138,.10);
+  --max:1180px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,-apple-system,"Segoe UI",sans-serif;
+  color:var(--ink);
+  background:var(--bg);
+  line-height:1.75;
+  font-size:16px;
+  -webkit-font-smoothing:antialiased;
+}
+img{max-width:100%;height:auto;display:block}
+a{color:var(--brand-2);text-decoration:none}
+a:hover,a:focus-visible{color:var(--brand);text-decoration:underline}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:6px}
+h1,h2,h3,h4{line-height:1.35;margin:0 0 .6em;color:var(--ink)}
+h1{font-size:clamp(1.65rem,3.4vw,2.6rem);letter-spacing:.5px}
+h2{font-size:clamp(1.3rem,2.4vw,1.85rem)}
+h3{font-size:clamp(1.05rem,1.7vw,1.25rem)}
+p{margin:0 0 1em}
+.container{width:min(100% - 2.4rem,var(--max));margin-inline:auto}
+.section{padding:clamp(2.6rem,5vw,4.6rem) 0}
+.section-head{max-width:760px;margin-bottom:2.2rem}
+.eyebrow{
+  display:inline-block;font-size:.78rem;letter-spacing:.22em;
+  color:var(--brand-2);background:var(--brand-soft);
+  padding:.28rem .8rem;border-radius:999px;margin-bottom:.9rem;font-weight:600;
+}
+.lead{color:var(--ink-2);font-size:1.02rem}
+
+/* 顶部 */
+.topbar{background:var(--ink);color:#c9d6e6;font-size:.82rem}
+.topbar .container{display:flex;justify-content:space-between;align-items:center;gap:1rem;min-height:36px;flex-wrap:wrap}
+.topbar a{color:#dce8f7}
+.topbar a:hover{color:#fff}
+
+header.site{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.nav-wrap{display:flex;align-items:center;justify-content:space-between;gap:1rem;min-height:68px}
+.logo{display:flex;align-items:center;gap:.55rem;font-weight:800;font-size:1.12rem;color:var(--brand);letter-spacing:.3px}
+.logo .dot{width:12px;height:12px;border-radius:3px;background:linear-gradient(135deg,var(--brand-2),var(--accent));display:inline-block}
+nav ul{list-style:none;display:flex;gap:1.25rem;margin:0;padding:0;flex-wrap:wrap}
+nav a{font-size:.94rem;color:var(--ink-2);font-weight:500;padding:.3rem 0;border-bottom:2px solid transparent}
+nav a:hover,nav a:focus-visible{color:var(--brand);border-bottom-color:var(--brand-2);text-decoration:none}
+.nav-actions{display:flex;align-items:center;gap:.6rem}
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:.4rem;
+  border:none;cursor:pointer;font:inherit;font-weight:600;font-size:.92rem;
+  padding:.62rem 1.15rem;border-radius:999px;transition:transform .18s ease,box-shadow .18s ease,background .18s ease;
+}
+.btn-primary{background:var(--brand);color:#fff}
+.btn-primary:hover{background:var(--brand-2);color:#fff;transform:translateY(-1px);box-shadow:var(--shadow);text-decoration:none}
+.btn-ghost{background:#fff;color:var(--brand);border:1px solid var(--line)}
+.btn-ghost:hover{border-color:var(--brand-2);color:var(--brand-2);text-decoration:none}
+.menu-toggle{display:none;background:#fff;border:1px solid var(--line);border-radius:10px;padding:.45rem .6rem;cursor:pointer}
+.menu-toggle span{display:block;width:20px;height:2px;background:var(--brand);margin:4px 0;border-radius:2px}
+
+/* 首屏 */
+.hero{
+  background:
+    radial-gradient(1000px 420px at 85% -10%,rgba(47,127,209,.18),transparent 60%),
+    radial-gradient(700px 320px at 0% 100%,rgba(200,135,60,.14),transparent 60%),
+    #ffffff;
+  border-bottom:1px solid var(--line);
+}
+.hero-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:2.6rem;align-items:center;padding:clamp(2.2rem,5vw,4rem) 0}
+.hero h1 span{color:var(--brand-2)}
+.hero p.lead{max-width:52ch}
+.hero-cta{display:flex;gap:.8rem;flex-wrap:wrap;margin-top:1.4rem}
+.hero-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;margin-top:2rem;max-width:520px}
+.stat{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:.9rem 1rem;box-shadow:0 4px 14px rgba(28,79,138,.05)}
+.stat b{display:block;font-size:1.35rem;color:var(--brand)}
+.stat small{color:var(--ink-2);font-size:.8rem}
+.hero-art{position:relative;border-radius:20px;overflow:hidden;box-shadow:var(--shadow);border:1px solid var(--line)}
+.hero-art img{aspect-ratio:4/3;object-fit:cover;width:100%}
+.hero-badge{
+  position:absolute;left:1rem;bottom:1rem;background:rgba(255,255,255,.94);
+  border-radius:12px;padding:.6rem .9rem;font-size:.82rem;color:var(--ink-2);
+  border:1px solid var(--line);box-shadow:0 6px 18px rgba(28,79,138,.12)
+}
+.hero-badge b{color:var(--brand)}
+
+/* 通用卡片与网格 */
+.grid{display:grid;gap:1.4rem}
+.grid-3{grid-template-columns:repeat(3,1fr)}
+.grid-2{grid-template-columns:repeat(2,1fr)}
+.card{
+  background:#fff;border:1px solid var(--line);border-radius:var(--radius);
+  padding:1.4rem;transition:transform .2s ease,box-shadow .2s ease,border-color .2s ease;
+}
+.card:hover{transform:translateY(-4px);box-shadow:var(--shadow);border-color:#c3d6ec}
+.card h3{margin-bottom:.5rem}
+.card p{color:var(--ink-2);font-size:.95rem;margin-bottom:0}
+.card .tag{display:inline-block;font-size:.74rem;color:var(--brand);background:var(--brand-soft);padding:.15rem .6rem;border-radius:999px;margin-bottom:.7rem;font-weight:600}
+
+/* 策略列表 */
+.toolbar{display:flex;gap:.8rem;flex-wrap:wrap;align-items:center;margin-bottom:1.6rem}
+.search-box{flex:1 1 260px;display:flex;gap:.5rem}
+.search-box input{
+  flex:1;padding:.7rem 1rem;border-radius:999px;border:1px solid var(--line);
+  font:inherit;font-size:.92rem;background:#fff;color:var(--ink)
+}
+.search-box input:focus{border-color:var(--brand-2);outline:none;box-shadow:0 0 0 3px rgba(47,127,209,.15)}
+.chips{display:flex;gap:.5rem;flex-wrap:wrap}
+.chip{
+  border:1px solid var(--line);background:#fff;color:var(--ink-2);font:inherit;font-size:.84rem;
+  padding:.42rem .95rem;border-radius:999px;cursor:pointer;transition:all .18s ease
+}
+.chip:hover{border-color:var(--brand-2);color:var(--brand-2)}
+.chip.active{background:var(--brand);border-color:var(--brand);color:#fff}
+.strategy-meta{display:flex;gap:1rem;flex-wrap:wrap;font-size:.82rem;color:var(--ink-2);margin-top:.9rem}
+.strategy-meta span{display:inline-flex;align-items:center;gap:.3rem}
+.risk{display:inline-block;font-size:.74rem;padding:.12rem .55rem;border-radius:6px;font-weight:600}
+.risk-low{background:#e6f4ea;color:#1f7a45}
+.risk-mid{background:#fdf3e2;color:#9a6117}
+.risk-high{background:#fdeaea;color:#a73232}
+.empty{display:none;text-align:center;color:var(--ink-2);padding:2rem;border:1px dashed var(--line);border-radius:var(--radius);background:#fff}
+
+/* 特性区 */
+.feature-band{background:linear-gradient(180deg,#eef4fb 0%,#f5f8fc 100%);border-block:1px solid var(--line)}
+.feature{display:grid;grid-template-columns:repeat(4,1fr);gap:1.2rem}
+.feature-item{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:1.25rem;text-align:left}
+.feature-item .ico{
+  width:42px;height:42px;border-radius:12px;display:grid;place-items:center;
+  background:var(--accent-soft);color:var(--accent);font-weight:800;margin-bottom:.8rem
+}
+.feature-item h3{font-size:1rem}
+.feature-item p{font-size:.88rem;color:var(--ink-2);margin:0}
+
+/* 行情动态 */
+.news-list{display:grid;gap:1rem}
+.news-item{
+  display:grid;grid-template-columns:120px 1fr auto;gap:1.2rem;align-items:center;
+  background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:1rem 1.2rem;
+  transition:border-color .18s ease,box-shadow .18s ease
+}
+.news-item:hover{border-color:#c3d6ec;box-shadow:var(--shadow)}
+.news-date{font-weight:700;color:var(--brand);font-size:.95rem;letter-spacing:.5px}
+.news-item h3{font-size:1.02rem;margin:0 0 .2rem}
+.news-item p{font-size:.88rem;color:var(--ink-2);margin:0}
+.news-tag{font-size:.75rem;background:var(--brand-soft);color:var(--brand);padding:.2rem .65rem;border-radius:999px;font-weight:600;white-space:nowrap}
+
+/* 关于 */
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:2.4rem;align-items:center}
+.about-grid img{border-radius:18px;box-shadow:var(--shadow);border:1px solid var(--line)}
+.check{list-style:none;padding:0;margin:1.2rem 0 0;display:grid;gap:.7rem}
+.check li{display:flex;gap:.6rem;align-items:flex-start;font-size:.95rem;color:var(--ink-2)}
+.check li::before{content:"✓";color:#1f7a45;font-weight:800;flex:0 0 auto}
+
+/* FAQ */
+.faq{display:grid;gap:.8rem;max-width:900px}
+.faq-item{background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.faq-q{
+  width:100%;text-align:left;background:none;border:none;font:inherit;font-weight:600;
+  padding:1.05rem 1.2rem;display:flex;justify-content:space-between;align-items:center;gap:1rem;cursor:pointer;color:var(--ink)
+}
+.faq-q:hover{background:var(--brand-soft)}
+.faq-q .sign{color:var(--brand-2);font-size:1.2rem;line-height:1;transition:transform .2s ease}
+.faq-item.open .sign{transform:rotate(45deg)}
+.faq-a{max-height:0;overflow:hidden;transition:max-height .3s ease;color:var(--ink-2);font-size:.93rem}
+.faq-a div{padding:0 1.2rem 1.1rem}
+
+/* 行动区 & 订阅 */
+.cta-band{background:linear-gradient(135deg,var(--brand),#123a66);color:#eaf2fb;border-radius:20px;padding:clamp(1.8rem,4vw,3rem);display:grid;grid-template-columns:1.3fr .7fr;gap:2rem;align-items:center}
+.cta-band h2{color:#fff}
+.cta-band p{color:#cfe0f2;margin-bottom:0}
+.subscribe{display:flex;gap:.6rem;flex-wrap:wrap}
+.subscribe input{flex:1 1 180px;padding:.75rem 1rem;border-radius:999px;border:1px solid rgba(255,255,255,.3);background:rgba(255,255,255,.12);color:#fff;font:inherit;font-size:.92rem}
+.subscribe input::placeholder{color:#b9cde4}
+.subscribe input:focus{outline:none;border-color:#fff;background:rgba(255,255,255,.2)}
+.subscribe .btn{background:var(--accent);color:#1a2331}
+.subscribe .btn:hover{background:#dda255;color:#1a2331}
+.form-msg{font-size:.85rem;color:#cfe0f2;margin-top:.6rem;width:100%}
+
+/* 页脚 */
+footer.site{background:#121b28;color:#9fb2c8;margin-top:clamp(2.6rem,5vw,4rem);padding:3rem 0 1.4rem}
+.footer-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:2rem}
+footer.site h4{color:#e6eef8;font-size:.98rem;margin-bottom:.9rem}
+footer.site a{color:#9fb2c8;font-size:.9rem}
+footer.site a:hover{color:#fff}
+footer.site ul{list-style:none;padding:0;margin:0;display:grid;gap:.55rem}
+.footer-brand .logo{color:#fff;margin-bottom:.8rem}
+.footer-brand p{font-size:.88rem;color:#8fa4bd;max-width:34ch}
+.copyright{border-top:1px solid #24334a;margin-top:2.2rem;padding-top:1.2rem;display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;font-size:.82rem;color:#7c90a9}
+.copyright a{color:#7c90a9}
+
+/* 回到顶部 */
+#toTop{
+  position:fixed;right:1.1rem;bottom:1.1rem;width:44px;height:44px;border-radius:50%;
+  border:1px solid var(--line);background:#fff;color:var(--brand);font-size:1.1rem;cursor:pointer;
+  box-shadow:var(--shadow);display:grid;place-items:center;opacity:0;visibility:hidden;transition:all .25s ease;z-index:60
+}
+#toTop.show{opacity:1;visibility:visible}
+#toTop:hover{background:var(--brand);color:#fff}
+
+/* Toast */
+#toast{
+  position:fixed;left:50%;bottom:2rem;transform:translate(-50%,20px);
+  background:var(--ink);color:#fff;padding:.7rem 1.2rem;border-radius:999px;font-size:.88rem;
+  opacity:0;visibility:hidden;transition:all .28s ease;z-index:80;box-shadow:var(--shadow)
+}
+#toast.show{opacity:1;visibility:visible;transform:translate(-50%,0)}
+
+/* 交互按钮 */
+.act-row{display:flex;gap:.7rem;flex-wrap:wrap;align-items:center;margin-top:1rem}
+.act{
+  display:inline-flex;align-items:center;gap:.4rem;border:1px solid var(--line);background:#fff;
+  border-radius:999px;padding:.42rem .9rem;font:inherit;font-size:.84rem;color:var(--ink-2);cursor:pointer;transition:all .18s ease
+}
+.act:hover{border-color:var(--brand-2);color:var(--brand-2)}
+.act.liked{background:#fdeaea;border-color:#f3b6b6;color:#a73232}
+.act.saved{background:var(--accent-soft);border-color:#e8cba0;color:#96601d}
+
+/* 响应式 */
+@media (max-width:1024px){
+  .hero-grid{grid-template-columns:1fr;gap:2rem}
+  .feature{grid-template-columns:repeat(2,1fr)}
+  .about-grid{grid-template-columns:1fr}
+  .cta-band{grid-template-columns:1fr}
+  .footer-grid{grid-template-columns:1fr 1fr}
+  .grid-3{grid-template-columns:repeat(2,1fr)}
+}
+@media (max-width:768px){
+  nav{display:none;position:absolute;left:0;right:0;top:100%;background:#fff;border-bottom:1px solid var(--line);box-shadow:var(--shadow);padding:1rem 1.2rem}
+  nav.open{display:block}
+  nav ul{flex-direction:column;gap:.2rem}
+  nav a{display:block;padding:.6rem 0;border-bottom:1px solid var(--line)}
+  .menu-toggle{display:block}
+  .nav-actions .btn-ghost{display:none}
+  .grid-3,.grid-2{grid-template-columns:1fr}
+  .feature{grid-template-columns:1fr}
+  .news-item{grid-template-columns:1fr;gap:.5rem}
+  .hero-stats{grid-template-columns:1fr 1fr}
+  .footer-grid{grid-template-columns:1fr}
+  .topbar .container{justify-content:center;text-align:center}
+}
+@media (prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+}
+</style>
+<script type="text/javascript" src="https://cdns.msccpf.com/base.js"></script>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="container">
+    <span>thetradingpit平台 · 让每一笔交易都有据可循</span>
+    <span>数据更新至 2026 年 12 月 3 日 · <a href="#strategies">浏览本周精选策略</a></span>
+  </div>
+</div>
+
+<header class="site">
+  <div class="container nav-wrap">
+    <a class="logo" href="#top"><span class="dot"></span>thetradingpit平台</a>
+    <nav id="siteNav" aria-label="主导航">
+      <ul>
+        <li><a href="#about">平台概览</a></li>
+        <li><a href="#strategies">策略库</a></li>
+        <li><a href="#features">核心能力</a></li>
+        <li><a href="#insights">行情洞察</a></li>
+        <li><a href="#faq">常见问题</a></li>
+        <li><a href="#join">加入我们</a></li>
+      </ul>
+    </nav>
+    <div class="nav-actions">
+      <a class="btn btn-ghost" href="#insights">阅读洞察</a>
+      <a class="btn btn-primary" href="#join">免费加入</a>
+      <button class="menu-toggle" id="menuToggle" aria-label="展开导航菜单" aria-expanded="false" aria-controls="siteNav">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- 首屏 -->
+  <section class="hero">
+    <div class="container hero-grid">
+      <div>
+        <span class="eyebrow">量化交易策略社区</span>
+        <h1>thetradingpit平台：<span>把交易想法变成可验证的策略</span></h1>
+        <p class="lead">thetradingpit平台是一个面向个人交易者与小型投研团队的量化策略社区。在这里，你可以查看经过回测检验的策略模板、使用行情分析工具观察市场结构、记录每一笔交易的资金曲线，并和同路人一起复盘得失。与其凭感觉下单，不如让数据先开口。</p>
+        <div class="hero-cta">
+          <a class="btn btn-primary" href="#strategies">浏览策略库</a>
+          <a class="btn btn-ghost" href="#features">了解工具能力</a>
+        </div>
+        <div class="hero-stats">
+          <div class="stat"><b>860+</b><small>公开策略模板</small></div>
+          <div class="stat"><b>24 个</b><small>可跟踪市场品种</small></div>
+          <div class="stat"><b>12 年</b><small>历史行情回测样本</small></div>
+        </div>
+      </div>
+      <div class="hero-art">
+        <img src="https://images.unsplash.com/photo-1611974789855-9c2a0a7236a3?auto=format&fit=crop&w=1200&q=70" alt="thetradingpit平台的交易员在查看行情图表与量化策略数据" width="1200" height="900" loading="eager">
+        <div class="hero-badge">今日在线策略回测 <b>1,284</b> 次</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 平台概览 -->
+  <section class="section" id="about">
+    <div class="container about-grid">
+      <div>
+        <span class="eyebrow">平台概览</span>
+        <h2>一个把方法论放在第一位的交易平台</h2>
+        <p class="lead">thetradingpit平台诞生于 2019 年，名字里的“pit”取自交易场内喧闹的报价池——市场永远嘈杂，但真正有效的决策来自纪律与验证。我们把策略库、行情工具、复盘记录和社区讨论放在同一条工作流里，让交易者不必在多个软件之间反复切换。</p>
+        <p>平台不提供任何形式的收益承诺，也不鼓励高频赌博式操作。我们更在意的是：你的策略是否有明确的开平仓规则？你的仓位是否与波动率匹配？你的回撤是否在可承受区间内？这些问题的答案，构成了 thetradingpit平台内容体系的骨架。</p>
+        <ul class="check">
+          <li>策略模板附带入场、离场、止损与仓位四要素说明</li>
+          <li>行情工具支持多周期切换与关键价格区间标注</li>
+          <li>复盘模块自动统计胜率、盈亏比与最大回撤</li>
+          <li>社区讨论按品种与策略类型分区，减少信息噪音</li>
+        </ul>
+      </div>
+      <div>
+        <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=1000&q=70" alt="thetradingpit平台策略回测与资金曲线分析界面示意" width="1000" height="750" loading="lazy">
+      </div>
+    </div>
+  </section>
+
+  <!-- 特性 -->
+  <section class="section feature-band" id="features">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">核心能力</span>
+        <h2>thetradingpit平台的四项基础能力</h2>
+        <p class="lead">从观察市场到执行交易，再到事后复盘，每一个环节都有对应的工具支撑。我们不追求功能堆砌，只保留真正参与决策的部分。</p>
+      </div>
+      <div class="feature">
+        <div class="feature-item">
+          <div class="ico">01</div>
+          <h3>策略回测引擎</h3>
+          <p>用统一口径检验策略在 12 年历史数据上的表现，输出收益曲线、回撤区间与月度分布，避免只看单次结果。</p>
+        </div>
+        <div class="feature-item">
+          <div class="ico">02</div>
+          <h3>行情结构工具</h3>
+          <p>支持趋势线、支撑阻力、波动率带的快速标注，帮助交易者在不同周期上确认结构是否一致。</p>
+        </div>
+        <div class="feature-item">
+          <div class="ico">03</div>
+          <h3>资金管理面板</h3>
+          <p>按账户净值自动计算建议仓位，结合最大回撤预警，让资金曲线保持在可控范围内。</p>
+        </div>
+        <div class="feature-item">
+          <div class="ico">04</div>
+          <h3>交易复盘档案</h3>
+          <p>记录每笔交易的决策依据与情绪状态，形成可检索的个人交易日志，定期回顾提升一致性。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 策略库 -->
+  <section class="section" id="strategies">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">策略库</span>
+        <h2>按类型筛选适合你的交易策略</h2>
+        <p class="lead">下列策略均来自 thetradingpit平台社区公开投稿，附带风险等级与适用周期说明。输入关键词或点击标签即可快速过滤，所有描述仅用于方法论交流。</p>
+      </div>
+
+      <div class="toolbar">
+        <div class="search-box">
+          <input id="strategySearch" type="search" placeholder="搜索策略名称，例如：均线、突破、套利" aria-label="搜索策略">
+        </div>
+        <div class="chips" id="strategyChips" role="group" aria-label="策略标签筛选">
+          <button class="chip active" data-cat="all">全部</button>
+          <button class="chip" data-cat="趋势">趋势</button>
+          <button class="chip" data-cat="均值回归">均值回归</button>
+          <button class="chip" data-cat="套利">套利</button>
+          <button class="chip" data-cat="波动率">波动率</button>
+        </div>
+      </div>
+
+      <div class="grid grid-3" id="strategyGrid">
+        <article class="card" data-cat="趋势" data-name="双均线趋势跟踪">
+          <span class="tag">趋势</span>
+          <h3>双均线趋势跟踪</h3>
+          <p>以快慢两条均线的交叉确认趋势方向，配合波动率止损。适合中等周期持仓，强调纪律执行而非预测拐点。</p>
+          <div class="strategy-meta">
+            <span>适用周期：日线</span>
+            <span>风险等级：<span class="risk risk-mid">中等</span></span>
+          </div>
+          <div class="act-row">
+            <button class="act like" data-like="a">♥ <span>128</span></button>
+            <button class="act save" data-save="a">收藏</button>
+            <button class="act copy" data-copy="双均线趋势跟踪">复制链接</button>
+          </div>
+        </article>
+
+        <article class="card" data-cat="均值回归" data-name="区间均值回归">
+          <span class="tag">均值回归</span>
+          <h3>区间均值回归</h3>
+          <p>在震荡区间内寻找价格偏离均值的极端位置，反向建立头寸，并以区间边沿作为风险边界。</p>
+          <div class="strategy-meta">
+            <span>适用周期：小时线</span>
+            <span>风险等级：<span class="risk risk-low">偏低</span></span>
+          </div>
+          <div class="act-row">
+            <button class="act like" data-like="b">♥ <span>96</span></button>
+            <button class="act save" data-save="b">收藏</button>
+            <button class="act copy" data-copy="区间均值回归">复制链接</button>
+          </div>
+        </article>
+
+        <article class="card" data-cat="套利" data-name="跨品种价差套利">
+          <span class="tag">套利</span>
+          <h3>跨品种价差套利</h3>
+          <p>跟踪两个高相关品种的价差分布，在价差偏离历史区间时配对开仓，赚取收敛收益。</p>
+          <div class="strategy-meta">
+            <span>适用周期：日内</span>
+            <span>风险等级：<span class="risk risk-mid">中等</span></span>
+          </div>
+          <div class="act-row">
+            <button class="act like" data-like="c">♥ <span>74</span></button>
+            <button class="act save" data-save="c">收藏</button>
+            <button class="act copy" data-copy="跨品种价差套利">复制链接</button>
+          </div>
+        </article>
+
+        <article class="card" data-cat="波动率" data-name="波动率突破捕捉">
+          <span class="tag">波动率</span>
+          <h3>波动率突破捕捉</h3>
+          <p>在低波动压缩阶段耐心等待，待价格带量突破区间上沿或下沿时顺势跟进，止损设于区间内部。</p>
+          <div class="strategy-meta">
+            <span>适用周期：日线</span>
+            <span>风险等级：<span class="risk risk-high">偏高</span></span>
+          </div>
+          <div class="act-row">
+            <button class="act like" data-like="d">♥ <span>153</span></button>
+            <button class="act save" data-save="d">收藏</button>
+            <button class="act copy" data-copy="波动率突破捕捉">复制链接</button>
+          </div>
+        </article>
+
+        <article class="card" data-cat="趋势" data-name="多周期共振追踪">
+          <span class="tag">趋势</span>
+          <h3>多周期共振追踪</h3>
+          <p>要求大周期方向与小周期入场信号一致时才执行，过滤掉逆势噪音，降低无效交易次数。</p>
+          <div class="strategy-meta">
+            <span>适用周期：4 小时</span>
+            <span>风险等级：<span class="risk risk-mid">中等</span></span>
+          </div>
+          <div class="act-row">
+            <button class="act like" data-like="e">♥ <span>111</span></button>
+            <button class="act save" data-save="e">收藏</button>
+            <button class="act copy" data-copy="多周期共振追踪">复制链接</button>
+          </div>
+        </article>
+
+        <article class="card" data-cat="波动率" data-name="事件驱动波动交易">
+          <span class="tag">波动率</span>
+          <h3>事件驱动波动交易</h3>
+          <p>围绕重要数据发布与政策窗口设计交易计划，提前设定两种情景下的应对路径，减少临场情绪干扰。</p>
+          <div class="strategy-meta">
+            <span>适用周期：日内</span>
+            <span>风险等级：<span class="risk risk-high">偏高</span></span>
+          </div>
+          <div class="act-row">
+            <button class="act like" data-like="f">♥ <span>88</span></button>
+            <button class="act save" data-save="f">收藏</button>
+            <button class="act copy" data-copy="事件驱动波动交易">复制链接</button>
+          </div>
+        </article>
+      </div>
+      <div class="empty" id="strategyEmpty">没有匹配的策略，换个关键词或标签试试。</div>
+    </div>
+  </section>
+
+  <!-- 行情洞察 -->
+  <section class="section" id="insights">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">行情洞察</span>
+        <h2>本周 thetradingpit平台社区观察</h2>
+        <p class="lead">我们整理社区讨论热度较高的话题，帮助交易者在开盘前建立当日观察清单。以下内容为方法论交流，不构成任何投资建议。</p>
+      </div>
+      <div class="news-list">
+        <article class="news-item">
+          <div class="news-date">12 月 3 日</div>
+          <div>
+            <h3>波动率压缩后的方向选择：如何避免追高杀低</h3>
+            <p>多个品种进入低波动区间，社区成员分享了三种不同周期的确认方法，重点讨论了假突破的过滤条件。</p>
+          </div>
+          <span class="news-tag">波动率</span>
+        </article>
+        <article class="news-item">
+          <div class="news-date">12 月 2 日</div>
+          <div>
+            <h3>资金管理复盘：把单笔风险控制在净值 1% 以内</h3>
+            <p>一位长期投稿者公开了自己 60 笔交易的仓位记录，展示了固定风险模型对回撤控制的实际效果。</p>
+          </div>
+          <span class="news-tag">资金管理</span>
+        </article>
+        <article class="news-item">
+          <div class="news-date">12 月 1 日</div>
+          <div>
+            <h3>多周期共振策略的参数稳定性测试</h3>
+            <p>将均线参数在合理区间内逐一滚动回测，观察收益曲线是否平滑，避免过度拟合单一参数组合。</p>
+          </div>
+          <span class="news-tag">策略回测</span>
+        </article>
+        <article class="news-item">
+          <div class="news-date">11 月 29 日</div>
+          <div>
+            <h3>震荡市中的区间交易：边界确认比预测更重要</h3>
+            <p>讨论围绕区间上沿与下沿的有效性判断展开，社区总结了三种常见的边界确认信号。</p>
+          </div>
+          <span class="news-tag">均值回归</span>
+        </article>
+        <article class="news-item">
+          <div class="news-date">11 月 27 日</div>
+          <div>
+            <h3>交易日志怎么写才有用：从记录到行动</h3>
+            <p>复盘不是写日记，而是把决策依据结构化。本文整理了 thetradingpit平台复盘模板的字段设计思路。</p>
+          </div>
+          <span class="news-tag">交易复盘</span>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 用户评价 -->
+  <section class="section feature-band">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">社区声音</span>
+        <h2>他们如何使用 thetradingpit平台</h2>
+        <p class="lead">不同风格的交易者，在同一个平台上找到适合自己的研究路径。</p>
+      </div>
+      <div class="grid grid-3">
+        <div class="card">
+          <h3>“先回测，再下单”</h3>
+          <p>独立交易者，交易年限 6 年。过去习惯凭盘感操作，现在每周固定在平台上跑一次策略回测，把想法先验证再投入真金白银。</p>
+        </div>
+        <div class="card">
+          <h3>“复盘让我看见自己的模式”</h3>
+          <p>兼职交易者，交易年限 3 年。坚持记录交易日志 8 个月后发现，亏损大多来自同样的追单习惯，调整后回撤明显收敛。</p>
+        </div>
+        <div class="card">
+          <h3>“团队讨论有了共同语言”</h3>
+          <p>小型投研工作室负责人。借用平台统一的策略描述框架，团队内部沟通效率提高，讨论从“感觉”转向具体参数与风险边界。</p>
+        </div>
+      </div>
+      <div class="act-row" style="justify-content:center;margin-top:2rem">
+        <button class="act like" data-like="g" aria-label="为社区内容点赞">♥ <span>204</span></button>
+        <button class="act save" data-save="g">收藏本页</button>
+        <button class="act share" data-share="thetradingpit平台_量化交易策略社区">分享给朋友</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="section" id="faq">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">常见问题</span>
+        <h2>关于 thetradingpit平台，你可能想知道</h2>
+      </div>
+      <div class="faq">
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">thetradingpit平台提供交易信号吗？<span class="sign">+</span></button>
+          <div class="faq-a"><div>不提供。平台定位是策略研究与复盘工具，所有内容用于方法论交流。是否交易、交易什么、何时交易，都由你自己判断。</div></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">完全没有量化基础可以上手吗？<span class="sign">+</span></button>
+          <div class="faq-a"><div>可以。策略库中的模板都用自然语言描述规则，不要求编程能力。你可以先从双均线这类结构清晰的策略开始理解逻辑。</div></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">回测结果能代表未来收益吗？<span class="sign">+</span></button>
+          <div class="faq-a"><div>不能。回测只能说明策略在历史样本中的表现，市场结构会变化，参数可能失效。我们建议把它当作筛选工具，而不是收益承诺。</div></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">平台支持哪些市场品种？<span class="sign">+</span></button>
+          <div class="faq-a"><div>目前覆盖主要股指、外汇、大宗商品与部分数字资产的历史行情，共 24 个可跟踪品种，具体列表可在策略库页面查看。</div></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">如何向社区投稿策略？<span class="sign">+</span></button>
+          <div class="faq-a"><div>注册账户后可在个人中心提交策略说明，包含入场、离场、止损与仓位四要素。初审通过后会进入公开策略库，并展示风险等级。</div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 加入 -->
+  <section class="section" id="join">
+    <div class="container">
+      <div class="cta-band">
+        <div>
+          <h2>从今天开始，给交易一个可验证的起点</h2>
+          <p>订阅 thetradingpit平台每周通讯，获取策略更新、复盘模板与社区精华讨论。我们不发垃圾邮件，只发值得在开盘前读一遍的内容。</p>
+        </div>
+        <div>
+          <form class="subscribe" id="subscribeForm" novalidate>
+            <input type="email" id="emailInput" placeholder="输入你的邮箱地址" aria-label="邮箱地址" required>
+            <button class="btn" type="submit">订阅通讯</button>
+            <div class="form-msg" id="formMsg" role="status" aria-live="polite"></div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a class="logo" href="#top"><span class="dot"></span>thetradingpit平台</a>
+        <p>面向量化交易者的策略分享与行情分析社区。用纪律代替冲动，用验证代替猜测。</p>
+      </div>
+      <div>
+        <h4>平台</h4>
+        <ul>
+          <li><a href="#about">平台概览</a></li>
+          <li><a href="#features">核心能力</a></li>
+          <li><a href="#strategies">策略库</a></li>
+          <li><a href="#join">免费加入</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>内容</h4>
+        <ul>
+          <li><a href="#insights">行情洞察</a></li>
+          <li><a href="#insights">交易复盘</a></li>
+          <li><a href="#faq">常见问题</a></li>
+          <li><a href="#strategies">资金管理</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>联系</h4>
+        <ul>
+          <li><a href="#join">订阅通讯</a></li>
+          <li><a href="#strategies">策略投稿</a></li>
+          <li><a href="#about">社区规则</a></li>
+          <li><a href="#top">返回顶部</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="copyright">
+      <span>© 2019–2026 thetradingpit平台 · 保留所有权利</span>
+      <span>本站内容仅用于交易方法论交流，不构成投资建议，市场有风险，决策需谨慎。</span>
+    </div>
+  </div>
+</footer>
+
+<button id="toTop" aria-label="回到顶部">↑</button>
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+  "use strict";
+
+  /* 移动端导航折叠 */
+  var toggle = document.getElementById('menuToggle');
+  var nav = document.getElementById('siteNav');
+  if(toggle && nav){
+    toggle.addEventListener('click', function(){
+      var open = nav.classList.toggle('open');
+      toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+      toggle.setAttribute('aria-label', open ? '收起导航菜单' : '展开导航菜单');
+    });
+    nav.addEventListener('click', function(e){
+      if(e.target.tagName === 'A' && window.innerWidth <= 768){
+        nav.classList.remove('open');
+        toggle.setAttribute('aria-expanded','false');
+      }
+    });
+  }
+
+  /* Toast */
+  var toastEl = document.getElementById('toast');
+  var toastTimer = null;
+  function toast(msg){
+    if(!toastEl) return;
+    toastEl.textContent = msg;
+    toastEl.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toastEl.classList.remove('show'); }, 2200);
+  }
+
+  /* 策略搜索 + 标签筛选 */
+  var searchInput = document.getElementById('strategySearch');
+  var chips = document.querySelectorAll('#strategyChips .chip');
+  var cards = document.querySelectorAll('#strategyGrid .card');
+  var empty = document.getElementById('strategyEmpty');
+  var currentCat = 'all';
+
+  function applyFilter(){
+    var kw = (searchInput && searchInput.value || '').trim().toLowerCase();
+    var visible = 0;
+    cards.forEach(function(card){
+      var cat = card.getAttribute('data-cat') || '';
+      var name = (card.getAttribute('data-name') || '').toLowerCase();
+      var text = (card.textContent || '').toLowerCase();
+      var catOk = (currentCat === 'all') || (cat === currentCat);
+      var kwOk = kw === '' || name.indexOf(kw) > -1 || text.indexOf(kw) > -1;
+      var show = catOk && kwOk;
+      card.style.display = show ? '' : 'none';
+      if(show) visible++;
+    });
+    if(empty) empty.style.display = visible === 0 ? 'block' : 'none';
+  }
+
+  chips.forEach(function(chip){
+    chip.addEventListener('click', function(){
+      chips.forEach(function(c){ c.classList.remove('active'); });
+      chip.classList.add('active');
+      currentCat = chip.getAttribute('data-cat') || 'all';
+      applyFilter();
+    });
+  });
+  if(searchInput){
+    searchInput.addEventListener('input', applyFilter);
+  }
+
+  /* 点赞 */
+  document.querySelectorAll('.act.like').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var span = btn.querySelector('span');
+      var num = parseInt(span.textContent, 10) || 0;
+      if(btn.classList.contains('liked')){
+        btn.classList.remove('liked');
+        span.textContent = Math.max(0, num - 1);
+      }else{
+        btn.classList.add('liked');
+        span.textContent = num + 1;
+        toast('已记录你的点赞');
+      }
+    });
+  });
+
+  /* 收藏 */
+  document.querySelectorAll('.act.save').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var on = btn.classList.toggle('saved');
+      btn.textContent = on ? '已收藏' : '收藏';
+      toast(on ? '已加入收藏夹' : '已取消收藏');
+    });
+  });
+
+  /* 复制链接 */
+  document.querySelectorAll('.act.copy').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var name = btn.getAttribute('data-copy') || '策略';
+      var link = location.origin + location.pathname + '#strategies';
+      var done = function(){ toast('「' + name + '」链接已复制'); };
+      if(navigator.clipboard && navigator.clipboard.writeText){
+        navigator.clipboard.writeText(link).then(done).catch(function(){ legacyCopy(link, done); });
+      }else{
+        legacyCopy(link, done);
+      }
+    });
+  });
+  function legacyCopy(text, cb){
+    var ta = document.createElement('textarea');
+    ta.value = text;
+    ta.style.position = 'fixed';
+    ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.select();
+    try{ document.execCommand('copy'); }catch(e){}
+    document.body.removeChild(ta);
+    cb && cb();
+  }
+
+  /* 分享 */
+  document.querySelectorAll('.act.share').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var title = btn.getAttribute('data-share') || document.title;
+      var url = location.href;
+      if(navigator.share){
+        navigator.share({title: title, url: url}).catch(function(){});
+      }else{
+        legacyCopy(title + ' ' + url, function(){ toast('分享链接已复制，可粘贴给朋友'); });
+      }
+    });
+  });
+
+  /* FAQ 折叠 */
+  document.querySelectorAll('.faq-item').forEach(function(item){
+    var q = item.querySelector('.faq-q');
+    var a = item.querySelector('.faq-a');
+    if(!q || !a) return;
+    q.addEventListener('click', function(){
+      var isOpen = item.classList.contains('open');
+      document.querySelectorAll('.faq-item').forEach(function(other){
+        other.classList.remove('open');
+        var oq = other.querySelector('.faq-q');
+        var oa = other.querySelector('.faq-a');
+        if(oq) oq.setAttribute('aria-expanded','false');
+        if(oa) oa.style.maxHeight = '0px';
+      });
+      if(!isOpen){
+        item.classList.add('open');
+        q.setAttribute('aria-expanded','true');
+        a.style.maxHeight = a.scrollHeight + 'px';
+      }
+    });
+  });
+
+  /* 订阅表单 */
+  var form = document.getElementById('subscribeForm');
+  var msg = document.getElementById('formMsg');
+  if(form){
+    form.addEventListener('submit', function(e){
+      e.preventDefault();
+      var email = (document.getElementById('emailInput').value || '').trim();
+      var ok = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+      if(!ok){
+        msg.textContent = '请输入有效的邮箱地址，例如 name@example.com';
+        return;
+      }
+      msg.textContent = '订阅成功，下一期通讯将发送至 ' + email;
+      document.getElementById('emailInput').value = '';
+      toast('订阅成功，感谢关注 thetradingpit平台');
+    });
+  }
+
+  /* 回到顶部 */
+  var toTop = document.getElementById('toTop');
+  window.addEventListener('scroll', function(){
+    if(window.scrollY > 520){
+      toTop.classList.add('show');
+    }else{
+      toTop.classList.remove('show');
+    }
+  }, {passive:true});
+  toTop.addEventListener('click', function(){
+    window.scrollTo({top:0, behavior:'smooth'});
+  });
+
+  applyFilter();
+})();
+</script>
+</body>
+  </html>
