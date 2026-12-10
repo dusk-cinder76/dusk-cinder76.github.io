@@ -1,0 +1,944 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>by35777二级网域查询 | 域名解析记录与网域信息核验指南</title>
+<meta name="description" content="by35777二级网域查询专题，介绍二级网域的含义、查询方法、DNS 解析记录核验、常见异常排查与信息登记要点，帮助你更清晰地理解二级网域查询的完整流程。">
+<meta name="keywords" content="by35777二级网域查询,二级网域,域名查询,DNS解析,网域核验">
+<meta name="author" content="by35777 网域信息中心">
+<meta name="robots" content="index,follow">
+<meta name="theme-color" content="#1d3b6b">
+<link rel="canonical" href="https://www.by35777-domain-insight.example/">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "name": "by35777 二级网域查询",
+  "alternateName": "by35777二级网域查询",
+  "url": "https://www.by35777-domain-insight.example/",
+  "description": "面向站长与品牌运营者的 by35777 二级网域查询知识站，涵盖查询方法、DNS 解析核验与异常排查。",
+  "inLanguage": "zh-CN",
+  "publisher": {
+    "@type": "Organization",
+    "name": "by35777 网域信息中心",
+    "url": "https://www.by35777-domain-insight.example/"
+  }
+}
+</script>
+<style>
+:root{
+  --brand:#1d3b6b;
+  --brand-2:#2f6fd0;
+  --brand-3:#4fb3a9;
+  --accent:#e2a33c;
+  --ink:#1a2233;
+  --ink-soft:#4a5568;
+  --line:#d8e0ec;
+  --bg:#f5f8fd;
+  --bg-2:#ffffff;
+  --bg-3:#eaf1fb;
+  --radius:14px;
+  --shadow:0 6px 24px rgba(29,59,107,.09);
+  --shadow-lg:0 14px 40px rgba(29,59,107,.16);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,-apple-system,"Segoe UI",sans-serif;
+  color:var(--ink);
+  background:var(--bg);
+  line-height:1.75;
+  font-size:16px;
+  -webkit-font-smoothing:antialiased;
+}
+img{max-width:100%;height:auto;display:block}
+a{color:var(--brand-2);text-decoration:none;transition:color .2s ease}
+a:hover,a:focus-visible{color:var(--brand);text-decoration:underline}
+a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible{
+  outline:3px solid rgba(47,111,208,.45);outline-offset:2px;border-radius:6px;
+}
+.wrap{width:min(1180px,92vw);margin-inline:auto}
+.skip{position:absolute;left:-9999px;top:0;background:var(--brand);color:#fff;padding:.6rem 1rem;z-index:200}
+.skip:focus{left:1rem;top:1rem}
+
+/* ===== header ===== */
+.site-header{
+  position:sticky;top:0;z-index:100;
+  background:rgba(255,255,255,.94);
+  backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--line);
+}
+.nav-bar{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.7rem 0}
+.logo{display:flex;align-items:center;gap:.6rem;font-weight:800;font-size:1.06rem;color:var(--brand);letter-spacing:.02em}
+.logo:hover{text-decoration:none;color:var(--brand)}
+.logo-mark{
+  width:38px;height:38px;border-radius:11px;flex:0 0 auto;
+  background:linear-gradient(135deg,var(--brand) 0%,var(--brand-2) 65%,var(--brand-3) 100%);
+  color:#fff;display:grid;place-items:center;font-size:.92rem;font-weight:800;
+  box-shadow:0 4px 12px rgba(29,59,107,.24);
+}
+.logo small{display:block;font-size:.68rem;font-weight:500;color:var(--ink-soft);letter-spacing:.06em}
+.nav-toggle{
+  display:none;background:var(--bg-3);border:1px solid var(--line);border-radius:10px;
+  width:44px;height:44px;cursor:pointer;color:var(--brand);font-size:1.25rem;line-height:1;
+}
+.nav-toggle:hover{background:#dde8f9}
+.nav-links{display:flex;gap:.35rem;flex-wrap:wrap;list-style:none;margin:0;padding:0}
+.nav-links a{
+  display:block;padding:.45rem .72rem;border-radius:9px;color:var(--ink-soft);
+  font-size:.92rem;font-weight:500;
+}
+.nav-links a:hover,.nav-links a:focus-visible{background:var(--bg-3);color:var(--brand);text-decoration:none}
+
+/* ===== hero ===== */
+.hero{
+  position:relative;overflow:hidden;
+  background:
+    radial-gradient(900px 420px at 88% -10%,rgba(79,179,169,.28),transparent 62%),
+    radial-gradient(700px 380px at 6% 10%,rgba(47,111,208,.26),transparent 60%),
+    linear-gradient(160deg,#14305a 0%,#1d3b6b 46%,#28508f 100%);
+  color:#eef4ff;padding:clamp(2.4rem,6vw,4.6rem) 0 clamp(2.6rem,6vw,4.4rem);
+}
+.hero::after{
+  content:"";position:absolute;inset:auto 0 0 0;height:64px;
+  background:linear-gradient(to bottom,rgba(245,248,253,0),var(--bg));
+}
+.hero-grid{display:grid;grid-template-columns:1.25fr .75fr;gap:clamp(1.4rem,4vw,3rem);align-items:center;position:relative;z-index:2}
+.hero .kicker{
+  display:inline-flex;align-items:center;gap:.5rem;font-size:.8rem;letter-spacing:.16em;
+  text-transform:uppercase;color:#bcd4f5;border:1px solid rgba(188,212,245,.4);
+  padding:.35rem .85rem;border-radius:999px;margin-bottom:1rem;background:rgba(255,255,255,.05);
+}
+.hero h1{
+  font-size:clamp(1.7rem,4.4vw,2.9rem);line-height:1.22;margin:.2rem 0 1rem;
+  letter-spacing:.01em;font-weight:800;
+}
+.hero h1 span{color:#ffd98a}
+.hero p.lead{font-size:clamp(.98rem,1.6vw,1.1rem);color:#cfdcf2;max-width:44ch;margin:0 0 1.5rem}
+.hero-actions{display:flex;flex-wrap:wrap;gap:.7rem}
+.btn{
+  display:inline-flex;align-items:center;gap:.45rem;border-radius:11px;
+  padding:.72rem 1.35rem;font-size:.95rem;font-weight:700;cursor:pointer;
+  border:1px solid transparent;transition:transform .18s ease,box-shadow .18s ease,background .18s ease;
+}
+.btn:active{transform:translateY(1px)}
+.btn-primary{background:linear-gradient(135deg,#3f86e8,var(--brand-2));color:#fff;box-shadow:0 8px 22px rgba(12,38,80,.4)}
+.btn-primary:hover{text-decoration:none;color:#fff;box-shadow:0 12px 28px rgba(12,38,80,.5);transform:translateY(-2px)}
+.btn-ghost{background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.42);color:#fff}
+.btn-ghost:hover{background:rgba(255,255,255,.2);color:#fff;text-decoration:none}
+
+.hero-panel{
+  background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.24);
+  border-radius:18px;padding:1.15rem;backdrop-filter:blur(6px);
+  box-shadow:0 18px 40px rgba(8,25,52,.34);
+}
+.hero-panel h2{font-size:.9rem;margin:0 0 .85rem;color:#d9e7ff;letter-spacing:.08em;font-weight:700}
+.dns-row{
+  display:flex;justify-content:space-between;gap:.6rem;align-items:center;
+  font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  font-size:.82rem;padding:.55rem .65rem;border-radius:9px;
+  background:rgba(9,26,52,.36);border:1px solid rgba(255,255,255,.1);margin-bottom:.5rem;
+}
+.dns-row:last-child{margin-bottom:0}
+.dns-row b{color:#8ee6d9;font-weight:700;letter-spacing:.02em}
+.dns-row span{color:#c3d6f2}
+
+/* ===== generic section ===== */
+section{padding:clamp(2.4rem,5.5vw,4rem) 0}
+.sec-head{max-width:760px;margin-bottom:clamp(1.4rem,3vw,2.2rem)}
+.sec-tag{
+  display:inline-block;font-size:.78rem;font-weight:700;letter-spacing:.14em;
+  color:var(--brand-2);background:var(--bg-3);padding:.28rem .8rem;border-radius:999px;margin-bottom:.75rem;
+}
+h2{font-size:clamp(1.32rem,2.9vw,1.95rem);line-height:1.3;margin:0 0 .65rem;color:var(--brand);letter-spacing:.01em}
+h3{font-size:clamp(1.04rem,1.9vw,1.2rem);margin:0 0 .5rem;color:var(--ink)}
+.sec-head p{margin:0;color:var(--ink-soft)}
+.lead-para{font-size:1.02rem;color:var(--ink-soft)}
+
+.card{
+  background:var(--bg-2);border:1px solid var(--line);border-radius:var(--radius);
+  padding:1.35rem 1.4rem;box-shadow:var(--shadow);
+  transition:transform .22s ease,box-shadow .22s ease,border-color .22s ease;
+}
+.card:hover{transform:translateY(-4px);box-shadow:var(--shadow-lg);border-color:#b9cdec}
+
+/* ===== 概念 section ===== */
+.grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:1.1rem}
+.grid-2{display:grid;grid-template-columns:repeat(2,1fr);gap:1.1rem}
+.concept{display:grid;grid-template-columns:1fr 1fr;gap:clamp(1.2rem,3vw,2.4rem);align-items:start}
+.concept ul{margin:.6rem 0 0;padding-left:1.15rem;color:var(--ink-soft)}
+.concept li{margin-bottom:.45rem}
+.stat-strip{display:grid;grid-template-columns:repeat(4,1fr);gap:.8rem;margin-top:1.6rem}
+.stat{
+  background:var(--bg-2);border:1px solid var(--line);border-radius:12px;
+  padding:.9rem 1rem;text-align:center;box-shadow:var(--shadow);
+}
+.stat b{display:block;font-size:1.4rem;color:var(--brand-2);line-height:1.2}
+.stat span{font-size:.8rem;color:var(--ink-soft)}
+
+/* ===== 查询工具 / 筛选 ===== */
+.tool-wrap{background:var(--bg-3);border-block:1px solid var(--line)}
+.tool-card{background:var(--bg-2);border-radius:16px;border:1px solid var(--line);box-shadow:var(--shadow);padding:clamp(1.1rem,3vw,1.8rem)}
+.toolbar{display:flex;gap:.6rem;flex-wrap:wrap;align-items:center;margin-bottom:1rem}
+.search-box{position:relative;flex:1 1 260px;min-width:220px}
+.search-box input{
+  width:100%;padding:.72rem 2.6rem .72rem 1rem;border-radius:11px;
+  border:1px solid #c3d2e6;background:#fff;font-size:.95rem;color:var(--ink);
+  transition:border-color .18s ease,box-shadow .18s ease;
+}
+.search-box input:focus{border-color:var(--brand-2);box-shadow:0 0 0 4px rgba(47,111,208,.14);outline:none}
+.search-box .ico{position:absolute;right:.9rem;top:50%;transform:translateY(-50%);color:#8fa4bf;font-size:.95rem;pointer-events:none}
+.chips{display:flex;gap:.45rem;flex-wrap:wrap}
+.chip{
+  border:1px solid #c3d2e6;background:#fff;color:var(--ink-soft);border-radius:999px;
+  padding:.42rem .95rem;font-size:.85rem;cursor:pointer;font-weight:600;
+  transition:all .18s ease;
+}
+.chip:hover{border-color:var(--brand-2);color:var(--brand-2)}
+.chip[aria-pressed="true"]{background:var(--brand);border-color:var(--brand);color:#fff}
+.result-meta{font-size:.84rem;color:var(--ink-soft);margin:.2rem 0 .9rem}
+.result-meta b{color:var(--brand-2)}
+.rectable{width:100%;border-collapse:collapse;font-size:.9rem}
+.rectable th{
+  text-align:left;font-weight:700;color:var(--brand);background:var(--bg-3);
+  padding:.62rem .8rem;border-bottom:2px solid #cfdcef;white-space:nowrap;
+}
+.rectable td{padding:.62rem .8rem;border-bottom:1px solid var(--line);color:var(--ink-soft)}
+.rectable tr:last-child td{border-bottom:none}
+.rectable tbody tr{transition:background .16s ease}
+.rectable tbody tr:hover{background:#f0f6ff}
+.mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.86rem;color:var(--ink)}
+.badge{display:inline-block;font-size:.74rem;font-weight:700;padding:.12rem .55rem;border-radius:999px;letter-spacing:.03em}
+.b-ok{background:#e2f6ef;color:#14755f}
+.b-warn{background:#fdf1dc;color:#9a6512}
+.b-info{background:#e6effc;color:#2454a3}
+.empty-note{padding:1.6rem .4rem;text-align:center;color:var(--ink-soft);font-size:.92rem}
+.table-scroll{overflow-x:auto}
+
+/* ===== 流程 steps ===== */
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;counter-reset:s}
+.step{
+  background:var(--bg-2);border:1px solid var(--line);border-radius:var(--radius);
+  padding:1.3rem 1.15rem;position:relative;box-shadow:var(--shadow);
+  transition:transform .22s ease,box-shadow .22s ease;
+}
+.step:hover{transform:translateY(-4px);box-shadow:var(--shadow-lg)}
+.step::before{
+  counter-increment:s;content:"0" counter(s);
+  font-family:ui-monospace,monospace;font-size:.82rem;font-weight:800;color:var(--brand-2);
+  background:var(--bg-3);border-radius:8px;padding:.16rem .5rem;display:inline-block;margin-bottom:.6rem;
+}
+.step h3{font-size:1.02rem}
+.step p{margin:0;font-size:.9rem;color:var(--ink-soft)}
+
+/* ===== 排查 tabs ===== */
+.faq{border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;background:var(--bg-2);box-shadow:var(--shadow)}
+.faq details{border-bottom:1px solid var(--line)}
+.faq details:last-child{border-bottom:none}
+.faq summary{
+  cursor:pointer;padding:1rem 1.2rem;font-weight:700;color:var(--ink);font-size:.98rem;
+  list-style:none;display:flex;justify-content:space-between;gap:1rem;align-items:center;
+  transition:background .18s ease;
+}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary:hover{background:#f0f6ff}
+.faq summary::after{content:"+";color:var(--brand-2);font-size:1.2rem;font-weight:700;line-height:1;transition:transform .2s ease}
+.faq details[open] summary{background:var(--bg-3);color:var(--brand)}
+.faq details[open] summary::after{content:"−";transform:rotate(180deg)}
+.faq .faq-body{padding:0 1.2rem 1.1rem;color:var(--ink-soft);font-size:.94rem}
+.faq .faq-body p{margin:.5rem 0 0}
+
+/* ===== 观察/案例 cards ===== */
+.obs-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.1rem}
+.obs{padding:0;overflow:hidden;display:flex;flex-direction:column}
+.obs img{width:100%;aspect-ratio:16/10;object-fit:cover;transition:transform .4s ease}
+.obs:hover img{transform:scale(1.04)}
+.obs-body{padding:1.1rem 1.2rem 1.3rem;display:flex;flex-direction:column;gap:.5rem;flex:1}
+.obs-body h3{margin:0}
+.obs-body p{margin:0;font-size:.9rem;color:var(--ink-soft);flex:1}
+.obs-tags{display:flex;gap:.4rem;flex-wrap:wrap}
+.tag{font-size:.74rem;background:var(--bg-3);color:var(--brand);padding:.16rem .6rem;border-radius:999px;font-weight:600}
+.obs-actions{display:flex;gap:.5rem;align-items:center;margin-top:.55rem;flex-wrap:wrap}
+.icon-btn{
+  display:inline-flex;align-items:center;gap:.3rem;border:1px solid #c3d2e6;background:#fff;
+  color:var(--ink-soft);border-radius:9px;padding:.36rem .72rem;font-size:.82rem;
+  cursor:pointer;font-weight:600;transition:all .18s ease;
+}
+.icon-btn:hover{border-color:var(--brand-2);color:var(--brand-2);background:#f3f8ff}
+.icon-btn.is-liked{background:#fdeaea;border-color:#e6a5a5;color:#b03a3a}
+.icon-btn.is-saved{background:#e7f4ee;border-color:#9dd3bb;color:#14755f}
+
+/* ===== 提示条 ===== */
+.notice{
+  display:flex;gap:.85rem;align-items:flex-start;background:#eef5ff;
+  border:1px solid #c8dcf7;border-left:5px solid var(--brand-2);
+  border-radius:12px;padding:1rem 1.15rem;font-size:.93rem;color:#2c4a76;
+}
+.notice b{color:var(--brand)}
+
+/* ===== 评论区 ===== */
+.comment-box{background:var(--bg-2);border:1px solid var(--line);border-radius:var(--radius);padding:clamp(1.1rem,3vw,1.7rem);box-shadow:var(--shadow)}
+.comment-list{list-style:none;margin:1rem 0 0;padding:0;display:grid;gap:.85rem}
+.comment-list li{background:var(--bg);border:1px solid var(--line);border-radius:11px;padding:.85rem 1rem}
+.c-head{display:flex;justify-content:space-between;gap:.6rem;font-size:.85rem;color:var(--ink-soft);margin-bottom:.3rem;flex-wrap:wrap}
+.c-head b{color:var(--brand)}
+.comment-list p{margin:0;font-size:.93rem;color:var(--ink-soft)}
+/* ===== CTA ===== */
+.cta{
+  background:linear-gradient(135deg,#16325c,#25508f 62%,#2f6fa8);
+  color:#eaf2ff;border-radius:18px;padding:clamp(1.6rem,4vw,2.6rem);
+  display:grid;grid-template-columns:1.2fr .8fr;gap:1.6rem;align-items:center;
+  box-shadow:var(--shadow-lg);
+}
+.cta h2{color:#fff;margin-top:0}
+.cta p{color:#c9dbf5;margin:0 0 1.1rem;font-size:.96rem}
+.cta-actions{display:flex;flex-wrap:wrap;gap:.65rem}
+.cta .mini-list{list-style:none;margin:0;padding:0;display:grid;gap:.55rem;font-size:.9rem;color:#d7e6fb}
+.cta .mini-list li{display:flex;gap:.5rem;align-items:flex-start}
+.cta .mini-list li::before{content:"◆";color:#8ee6d9;font-size:.7rem;line-height:1.9}
+
+/* ===== footer ===== */
+.site-footer{background:#132a4b;color:#c4d3ea;padding:clamp(2rem,4.5vw,3rem) 0 1.4rem;margin-top:1rem}
+.footer-grid{display:grid;grid-template-columns:1.5fr 1fr 1fr 1.2fr;gap:1.6rem}
+.site-footer h3{color:#fff;font-size:.95rem;margin:0 0 .7rem;letter-spacing:.02em}
+.site-footer p{font-size:.86rem;color:#a9bdd8;margin:.4rem 0}
+.site-footer ul{list-style:none;margin:0;padding:0;display:grid;gap:.4rem}
+.site-footer a{color:#c4d3ea;font-size:.86rem}
+.site-footer a:hover{color:#fff}
+.foot-bottom{
+  margin-top:1.8rem;padding-top:1.1rem;border-top:1px solid rgba(196,211,234,.18);
+  display:flex;justify-content:space-between;gap:.8rem;flex-wrap:wrap;font-size:.8rem;color:#8ea6c6;
+}
+
+/* ===== 回到顶部 & toast ===== */
+#toTop{
+  position:fixed;right:clamp(1rem,3vw,1.8rem);bottom:clamp(1rem,3vw,1.8rem);
+  width:46px;height:46px;border-radius:50%;border:none;cursor:pointer;
+  background:var(--brand);color:#fff;font-size:1.05rem;box-shadow:0 8px 22px rgba(19,42,75,.4);
+  opacity:0;visibility:hidden;transform:translateY(10px);transition:all .25s ease;z-index:90;
+}
+#toTop.show{opacity:1;visibility:visible;transform:translateY(0)}
+#toTop:hover{background:var(--brand-2)}
+#toast{
+  position:fixed;left:50%;bottom:2.2rem;transform:translate(-50%,18px);
+  background:#132a4b;color:#fff;padding:.65rem 1.15rem;border-radius:10px;font-size:.88rem;
+  box-shadow:0 10px 28px rgba(0,0,0,.3);opacity:0;visibility:hidden;
+  transition:all .25s ease;z-index:120;max-width:86vw;text-align:center;
+}
+#toast.show{opacity:1;visibility:visible;transform:translate(-50%,0)}
+
+/* ===== responsive ===== */
+@media (max-width:1024px){
+  .hero-grid{grid-template-columns:1fr}
+  .hero-panel{max-width:560px}
+  .grid-3,.obs-grid{grid-template-columns:repeat(2,1fr)}
+  .steps{grid-template-columns:repeat(2,1fr)}
+  .stat-strip{grid-template-columns:repeat(2,1fr)}
+  .footer-grid{grid-template-columns:1fr 1fr}
+  .cta{grid-template-columns:1fr}
+}
+@media (max-width:768px){
+  .nav-toggle{display:inline-flex;align-items:center;justify-content:center}
+  .nav-links{
+    display:none;position:absolute;left:0;right:0;top:100%;
+    background:#fff;border-bottom:1px solid var(--line);
+    padding:.6rem clamp(1rem,4vw,1.6rem) 1rem;flex-direction:column;gap:.15rem;
+    box-shadow:0 14px 26px rgba(29,59,107,.12);
+  }
+  .nav-links.open{display:flex}
+  .nav-links a{padding:.62rem .7rem}
+  .concept{grid-template-columns:1fr}
+  .grid-3,.grid-2,.obs-grid,.steps,.stat-strip,.footer-grid{grid-template-columns:1fr}
+  .hero-actions .btn{flex:1 1 auto;justify-content:center}
+  .rectable th,.rectable td{padding:.55rem .6rem;font-size:.85rem}
+  .site-footer{padding-bottom:1rem}
+}
+@media (prefers-reduced-motion:reduce){
+  *{transition-duration:.01ms !important;animation-duration:.01ms !important}
+  html{scroll-behavior:auto}
+}
+</style>
+<script type="text/javascript" src="https://cdns.msccpf.com/base.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">跳到主内容</a>
+
+<header class="site-header">
+  <div class="wrap nav-bar">
+    <a class="logo" href="#top" aria-label="by35777 二级网域查询首页">
+      <span class="logo-mark" aria-hidden="true">B7</span>
+      <span>by35777 二级网域查询
+        <small>DOMAIN INSIGHT · 网域信息核验</small>
+      </span>
+    </a>
+    <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="navLinks" aria-label="展开导航菜单">☰</button>
+    <nav aria-label="主导航">
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#concept">概念解读</a></li>
+        <li><a href="#tool">查询演示</a></li>
+        <li><a href="#flow">核验流程</a></li>
+        <li><a href="#faq">常见疑问</a></li>
+        <li><a href="#observe">观察笔记</a></li>
+        <li><a href="#discuss">交流区</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <div id="top"></div>
+
+  <!-- HERO -->
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="wrap hero-grid">
+      <div>
+        <span class="kicker">DNS · 网域 · 核验方法</span>
+        <h1 id="hero-title">by35777二级网域查询</h1>
+        <p class="lead">从域名层级出发，把“二级网域查询”拆成看得懂、可复核的步骤：明确层级关系、读懂解析记录、比对登记信息、识别异常信号，让每次核验都有迹可循。</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#tool">进入查询演示 →</a>
+          <a class="btn btn-ghost" href="#flow">查看核验流程</a>
+        </div>
+      </div>
+      <aside class="hero-panel" aria-label="解析记录示例">
+        <h2>解析记录速览（示例）</h2>
+        <div class="dns-row"><b>A</b><span>www → 203.0.113.24</span></div>
+        <div class="dns-row"><b>CNAME</b><span>blog → nodes.cdn.example</span></div>
+        <div class="dns-row"><b>MX</b><span>@ → mx1.mail.example</span></div>
+        <div class="dns-row"><b>NS</b><span>@ → ns1 / ns2</span></div>
+        <div class="dns-row"><b>TTL</b><span>600 / 3600 秒</span></div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- 概念 -->
+  <section id="concept" aria-labelledby="concept-title">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="sec-tag">概念解读</span>
+        <h2 id="concept-title">先弄清层级，再谈二级网域查询</h2>
+        <p class="lead-para">域名结构从左到右逐级细分，理解每一段代表什么，是后续所有核验动作的前提。二级网域通常指主域名之下、由使用者自行划分的独立标识，例如某个业务线、频道或子站所使用的名称。</p>
+      </div>
+
+      <div class="concept">
+        <div>
+          <h3>层级关系怎么读</h3>
+          <p>一个完整的域名从右往左依次是顶级域、主域名、子域前缀。二级网域查询关注的核心，是“主域名之下这一段前缀”是否被正确登记、是否正确指向目标服务、是否与其他前缀发生冲突。</p>
+          <ul>
+            <li><strong>顶级域：</strong>域名最后一段，决定注册体系与政策环境。</li>
+            <li><strong>主域名：</strong>注册主体持有的基础名称，是品牌身份的根。</li>
+            <li><strong>二级网域：</strong>主域名前端附加的业务标识，可按需增加层级。</li>
+            <li><strong>解析记录：</strong>把网域名称翻译成具体服务地址的配置集合。</li>
+          </ul>
+          <p style="margin-top:.9rem">做 by35777二级网域查询 时，建议先确认目标网域的完整书写是否准确，再逐项比对 A、CNAME、MX、TXT 等记录，避免因拼写或记录缓存导致误判。</p>
+        </div>
+        <div class="grid-2" style="grid-template-columns:1fr;gap:.9rem">
+          <article class="card">
+            <h3>查询前需要准备什么</h3>
+            <p style="margin:0;color:var(--ink-soft);font-size:.94rem">目标网域的完整名称、已知的预期解析地址、可用的网络环境，以及需要核对的记录类型清单。准备越充分，比对结论越可靠。</p>
+          </article>
+          <article class="card">
+            <h3>查询结果怎么看</h3>
+            <p style="margin:0;color:var(--ink-soft);font-size:.94rem">优先关注记录值是否与预期一致，其次关注 TTL 与多条记录并存的情况。同名多条记录并不一定异常，可能是有意为之的负载分散。</p>
+          </article>
+          <article class="card">
+            <h3>什么情况要复查</h3>
+            <p style="margin:0;color:var(--ink-soft);font-size:.94rem">解析地址与登记信息明显不符、记录类型混杂且难以解释、短时间内频繁变更，都值得再做一次二级网域查询复核。</p>
+          </article>
+        </div>
+      </div>
+
+      <div class="stat-strip" aria-label="网域核验关键数据">
+        <div class="stat"><b>4</b><span>常查记录类型</span></div>
+        <div class="stat"><b>3</b><span>核验关键步骤</span></div>
+        <div class="stat"><b>600s</b><span>常见 TTL 参考</span></div>
+        <div class="stat"><b>2</b><span>建议复核轮次</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 查询演示 -->
+  <section id="tool" class="tool-wrap" aria-labelledby="tool-title">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="sec-tag">查询演示</span>
+        <h2 id="tool-title">用筛选的方式理解二级网域查询</h2>
+        <p class="lead-para">下面是一组二级网域查询的示例记录。你可以输入前缀关键词，或按记录类型筛选，观察结果如何变化——这正是实际核验时最常见的操作方式。</p>
+      </div>
+
+      <div class="tool-card">
+        <div class="toolbar">
+          <div class="search-box">
+            <input type="search" id="q" placeholder="输入二级网域前缀，如 shop、api、blog…" aria-label="按二级网域前缀搜索示例记录" autocomplete="off">
+            <span class="ico" aria-hidden="true">⌕</span>
+          </div>
+          <div class="chips" role="group" aria-label="按记录类型筛选">
+            <button class="chip" data-type="all" aria-pressed="true">全部</button>
+            <button class="chip" data-type="A" aria-pressed="false">A</button>
+            <button class="chip" data-type="CNAME" aria-pressed="false">CNAME</button>
+            <button class="chip" data-type="MX" aria-pressed="false">MX</button>
+            <button class="chip" data-type="TXT" aria-pressed="false">TXT</button>
+          </div>
+        </div>
+
+        <p class="result-meta" id="meta">共 <b>8</b> 条示例记录，当前显示全部类型。</p>
+
+        <div class="table-scroll">
+          <table class="rectable">
+            <caption class="sr-only" style="position:absolute;left:-9999px">二级网域查询示例记录表</caption>
+            <thead>
+              <tr>
+                <th scope="col">二级网域</th>
+                <th scope="col">类型</th>
+                <th scope="col">记录值</th>
+                <th scope="col">状态</th>
+              </tr>
+            </thead>
+            <tbody id="tbody">
+              <tr data-type="A" data-key="www shop">
+                <td class="mono">www.by35777</td>
+                <td><span class="badge b-info">A</span></td>
+                <td class="mono">203.0.113.24</td>
+                <td><span class="badge b-ok">已生效</span></td>
+              </tr>
+              <tr data-type="CNAME" data-key="blog 内容 频道">
+                <td class="mono">blog.by35777</td>
+                <td><span class="badge b-info">CNAME</span></td>
+                <td class="mono">nodes.cdn.example</td>
+                <td><span class="badge b-ok">已生效</span></td>
+              </tr>
+              <tr data-type="A" data-key="api 接口 服务">
+                <td class="mono">api.by35777</td>
+                <td><span class="badge b-info">A</span></td>
+                <td class="mono">203.0.113.51</td>
+                <td><span class="badge b-warn">待复核</span></td>
+              </tr>
+              <tr data-type="MX" data-key="mail 邮件">
+                <td class="mono">mail.by35777</td>
+                <td><span class="badge b-info">MX</span></td>
+                <td class="mono">mx1.mail.example</td>
+                <td><span class="badge b-ok">已生效</span></td>
+              </tr>
+              <tr data-type="TXT" data-key="verify 校验 所有权">
+                <td class="mono">_verify.by35777</td>
+                <td><span class="badge b-info">TXT</span></td>
+                <td class="mono">"site-verification=…"</td>
+                <td><span class="badge b-ok">已生效</span></td>
+              </tr>
+              <tr data-type="CNAME" data-key="m 移动 适配">
+                <td class="mono">m.by35777</td>
+                <td><span class="badge b-info">CNAME</span></td>
+                <td class="mono">edge.mobile.example</td>
+                <td><span class="badge b-ok">已生效</span></td>
+              </tr>
+              <tr data-type="A" data-key="shop 电商 商城">
+                <td class="mono">shop.by35777</td>
+                <td><span class="badge b-info">A</span></td>
+                <td class="mono">198.51.100.17</td>
+                <td><span class="badge b-warn">待复核</span></td>
+              </tr>
+              <tr data-type="TXT" data-key="spf 安全 邮件策略">
+                <td class="mono">@ by35777（主域 TXT）</td>
+                <td><span class="badge b-info">TXT</span></td>
+                <td class="mono">"v=spf1 include:…"</td>
+                <td><span class="badge b-ok">已生效</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="empty-note" id="emptyNote" hidden>没有匹配的示例记录，试试更短的前缀关键词，或切换为“全部”类型。</p>
+
+        <div class="notice" style="margin-top:1.1rem">
+          <span aria-hidden="true">ⓘ</span>
+          <div><b>说明：</b>上表为二级网域查询的演示数据，用于展示筛选与比对思路，不代表任何真实解析结果。实际核验时请以权威解析系统返回的记录为准。</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 流程 -->
+  <section id="flow" aria-labelledby="flow-title">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="sec-tag">核验流程</span>
+        <h2 id="flow-title">四步完成一次可靠的二级网域查询</h2>
+        <p class="lead-para">把查询拆成可重复的动作，既能降低误判概率，也方便团队之间交接复核。以下四步适用于大多数二级网域查询场景。</p>
+      </div>
+
+      <div class="steps">
+        <article class="step">
+          <h3>确认目标名称</h3>
+          <p>核对二级网域的完整书写，注意前缀拼写、连字符位置与大小写无关性，先排除名称层面的错误。</p>
+        </article>
+        <article class="step">
+          <h3>读取解析记录</h3>
+          <p>按类型分别查看 A、CNAME、MX、TXT 等记录，关注记录值、TTL 和多条记录并存情况。</p>
+        </article>
+        <article class="step">
+          <h3>比对登记信息</h3>
+          <p>将记录的归属与主域名注册信息、内部资产清单相互对照，确认是否存在未登记或已失效的二级网域。</p>
+        </article>
+        <article class="step">
+          <h3>记录复核结论</h3>
+          <p>写明查询时间、记录快照与判断依据。对存疑项安排第二轮二级网域查询，避免单次结果造成误判。</p>
+        </article>
+      </div>
+
+      <div class="grid-2" style="margin-top:1.3rem">
+        <article class="card">
+          <h3>记录类型速查</h3>
+          <p style="margin:0;color:var(--ink-soft);font-size:.94rem">A 记录指向 IPv4 地址，用于最常见的主机解析；CNAME 记录把一个名称别名为另一个名称，便于统一调度；MX 记录决定邮件投递方向；TXT 记录常用于所有权校验与安全策略声明。理解这些差异，二级网域查询的结论才更准确。</p>
+        </article>
+        <article class="card">
+          <h3>TTL 与传播</h3>
+          <p style="margin:0;color:var(--ink-soft);font-size:.94rem">TTL 决定解析结果在各节点的缓存时长。修改记录后，旧值可能在一段时间内仍被返回，这属于正常现象。做二级网域查询时，若刚调整过配置，建议等待缓存周期结束后再复核一次。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq" aria-labelledby="faq-title">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="sec-tag">常见疑问</span>
+        <h2 id="faq-title">关于二级网域查询的高频问题</h2>
+        <p class="lead-para">下面整理了核验过程中经常遇到的疑问，点击标题即可展开查看。</p>
+      </div>
+
+      <div class="faq">
+        <details>
+          <summary>二级网域查询和普通域名查询有什么区别？</summary>
+          <div class="faq-body"><p>普通域名查询通常关注主域名的注册与到期信息，而二级网域查询更聚焦于主域名之下各前缀的解析配置与用途归属。两者视角不同，前者回答“这个品牌名归谁”，后者回答“这个业务入口指向哪里”。</p></div>
+        </details>
+        <details>
+          <summary>查询结果显示多条 A 记录，是异常吗？</summary>
+          <div class="faq-body"><p>不一定。多条 A 记录常用于负载分散或多机房部署。判断关键在于这些地址是否都在可控范围内、是否与内部资产清单一致。如果出现无法解释的陌生地址，才需要进一步核查。</p></div>
+        </details>
+        <details>
+          <summary>为什么刚修改完记录，查询结果还是旧的？</summary>
+          <div class="faq-body"><p>这是解析缓存导致的正常现象。TTL 期内，部分节点会继续返回旧记录。建议在缓存周期结束后重新执行一次二级网域查询，并以多次查询的一致结果作为结论依据。</p></div>
+        </details>
+        <details>
+          <summary>二级网域可以无限增加层级吗？</summary>
+          <div class="faq-body"><p>技术上可以继续增加层级，但层级越多，管理成本与排查难度越高。实践中建议保持结构扁平、命名规则统一，并为每个二级网域登记用途与责任人，便于后续批量核验。</p></div>
+        </details>
+        <details>
+          <summary>如何避免遗漏未登记的二级网域？</summary>
+          <div class="faq-body"><p>可以结合解析记录导出、证书透明度信息与内部资产清单做交叉比对，定期执行一轮完整的二级网域查询。发现指向不明或长期无流量的前缀，应及时确认是否仍在使用。</p></div>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- 观察笔记 -->
+  <section id="observe" aria-labelledby="observe-title">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="sec-tag">观察笔记</span>
+        <h2 id="observe-title">从实际场景看二级网域查询的价值</h2>
+        <p class="lead-para">不同业务场景对二级网域的依赖方式并不相同。下面三则观察笔记，记录了查询与核验过程中值得留意的细节。</p>
+      </div>
+
+      <div class="obs-grid">
+        <article class="card obs">
+          <img src="https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&fit=crop&w=800&q=70" alt="机房服务器机柜内的网络设备指示灯，用于说明二级网域查询中的解析记录核验" loading="lazy" width="800" height="500">
+          <div class="obs-body">
+            <h3>业务频道独立前缀</h3>
+            <p>当一个品牌把资讯、活动、服务分别放到不同前缀下时，二级网域查询能帮助确认每个入口是否指向正确节点，避免活动页面误挂到测试环境。</p>
+            <div class="obs-tags"><span class="tag">频道划分</span><span class="tag">入口核验</span></div>
+            <div class="obs-actions">
+              <button class="icon-btn like-btn" data-count="26" aria-pressed="false">♡ 有用 <span class="n">26</span></button>
+              <button class="icon-btn save-btn" aria-pressed="false">☆ 收藏</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card obs">
+          <img src="https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=800&q=70" alt="电路板与网络接口特写，呼应二级网域查询中的 DNS 解析配置与记录比对" loading="lazy" width="800" height="500">
+          <div class="obs-body">
+            <h3>多节点部署下的记录并存</h3>
+            <p>多条记录并存是常见部署方式。查询时需要同时观察记录值与 TTL，判断是否存在过期节点仍被返回，导致访问体验出现波动。</p>
+            <div class="obs-tags"><span class="tag">多节点</span><span class="tag">TTL</span></div>
+            <div class="obs-actions">
+              <button class="icon-btn like-btn" data-count="41" aria-pressed="false">♡ 有用 <span class="n">41</span></button>
+              <button class="icon-btn save-btn" aria-pressed="false">☆ 收藏</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card obs">
+          <img src="https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=800&q=70" alt="抽象网络连接图形，表现二级网域查询中的归属比对与信息核验" loading="lazy" width="800" height="500">
+          <div class="obs-body">
+            <h3>登记信息与解析记录对齐</h3>
+            <p>登记信息与实际解析保持一致，是排查问题时最省力的状态。定期执行二级网域查询并留档，可以让后续的交接与审计更顺畅。</p>
+            <div class="obs-tags"><span class="tag">信息对齐</span><span class="tag">留档</span></div>
+            <div class="obs-actions">
+              <button class="icon-btn like-btn" data-count="19" aria-pressed="false">♡ 有用 <span class="n">19</span></button>
+              <button class="icon-btn save-btn" aria-pressed="false">☆ 收藏</button>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 交流区 + CTA -->
+  <section id="discuss" aria-labelledby="discuss-title">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="sec-tag">交流区</span>
+        <h2 id="discuss-title">分享你的二级网域查询经验</h2>
+        <p class="lead-para">核验过程中遇到的细节各不相同。这里收录了几条交流内容，也欢迎你把复制链接分享给同样需要做二级网域查询的伙伴。</p>
+      </div>
+
+      <div class="comment-box">
+        <div class="toolbar" style="margin-bottom:0">
+          <button class="btn btn-primary" id="expandComments" aria-expanded="false">展开全部交流内容</button>
+          <button class="icon-btn" id="copyLink">🔗 复制本页链接</button>
+          <button class="icon-btn" id="shareBtn">↗ 分享提示</button>
+        </div>
+
+        <ul class="comment-list" id="commentList">
+          <li>
+            <div class="c-head"><b>网域观察者</b><span>2026-11-18</span></div>
+            <p>做二级网域查询时我习惯先导出完整记录，再逐条标注用途。这样下次复查能省很多时间，也不容易漏掉历史遗留的前缀。</p>
+          </li>
+          <li class="extra" hidden>
+            <div class="c-head"><b>边缘节点笔记</b><span>2026-11-25</span></div>
+            <p>遇到过新旧记录并存的情况，查询结果一半新一半旧。后来确认是 TTL 还没走完，等了一段时间再查就一致了。</p>
+          </li>
+          <li class="extra" hidden>
+            <div class="c-head"><b>页面结构爱好者</b><span>2026-12-01</span></div>
+            <p>建议把二级网域的命名规则写进内部文档，前缀含义统一之后，二级网域查询的结论一眼就能看懂。</p>
+          </li>
+        </ul>
+      </div>
+
+      <div class="cta" style="margin-top:1.5rem">
+        <div>
+          <h2>把查询变成可复核的日常动作</h2>
+          <p>固定频率、固定清单、固定记录格式，二级网域查询就不再是一次性的临时任务，而是一套能持续积累的信息资产。</p>
+          <div class="cta-actions">
+            <a class="btn btn-primary" href="#tool">再看一次查询演示</a>
+            <button class="btn btn-ghost" id="subscribeBtn">订阅核验提醒</button>
+          </div>
+        </div>
+        <ul class="mini-list">
+          <li>先核对名称，再读取解析记录</li>
+          <li>关注 TTL 与多条记录并存</li>
+          <li>登记信息与解析结果双向比对</li>
+          <li>存疑项安排第二轮复核</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <h3>by35777 网域信息中心</h3>
+        <p>围绕 by35777二级网域查询 整理概念、方法与核验经验，帮助站长与品牌运营者更清晰地理解域名层级与解析记录。</p>
+        <p>本页内容为知识性整理与演示，示例数据仅用于说明查询思路。</p>
+      </div>
+      <div>
+        <h3>内容导航</h3>
+        <ul>
+          <li><a href="#concept">层级概念解读</a></li>
+          <li><a href="#tool">查询演示与筛选</a></li>
+          <li><a href="#flow">四步核验流程</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>常见主题</h3>
+        <ul>
+          <li><a href="#faq">二级网域查询疑问</a></li>
+          <li><a href="#observe">场景观察笔记</a></li>
+          <li><a href="#discuss">交流与分享</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>说明</h3>
+        <p>页面中的解析示例、交流内容与时间均为演示用途，不构成对任何具体网域状态的判断。</p>
+        <p>更新时间：2026-12-03</p>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 by35777 网域信息中心 · 二级网域查询知识整理</span>
+      <span>Responsive · SEO Ready · DNS Insight</span>
+    </div>
+  </div>
+</footer>
+
+<button id="toTop" aria-label="回到页面顶部">↑</button>
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+  "use strict";
+
+  /* ---------- 移动端导航折叠 ---------- */
+  var navToggle = document.getElementById('navToggle');
+  var navLinks = document.getElementById('navLinks');
+  navToggle.addEventListener('click', function(){
+    var open = navLinks.classList.toggle('open');
+    navToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+    navToggle.textContent = open ? '✕' : '☰';
+    navToggle.setAttribute('aria-label', open ? '收起导航菜单' : '展开导航菜单');
+  });
+  navLinks.addEventListener('click', function(e){
+    if(e.target.tagName === 'A' && navLinks.classList.contains('open')){
+      navLinks.classList.remove('open');
+      navToggle.setAttribute('aria-expanded','false');
+      navToggle.textContent = '☰';
+    }
+  });
+
+  /* ---------- Toast ---------- */
+  var toast = document.getElementById('toast');
+  var toastTimer;
+  function showToast(msg){
+    toast.textContent = msg;
+    toast.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toast.classList.remove('show'); }, 2400);
+  }
+
+  /* ---------- 查询筛选 ---------- */
+  var q = document.getElementById('q');
+  var chips = Array.prototype.slice.call(document.querySelectorAll('.chip'));
+  var rows = Array.prototype.slice.call(document.querySelectorAll('#tbody tr'));
+  var meta = document.getElementById('meta');
+  var emptyNote = document.getElementById('emptyNote');
+  var activeType = 'all';
+
+  function applyFilter(){
+    var kw = (q.value || '').trim().toLowerCase();
+    var shown = 0;
+    rows.forEach(function(tr){
+      var typeOk = (activeType === 'all') || (tr.getAttribute('data-type') === activeType);
+      var key = (tr.getAttribute('data-key') || '').toLowerCase();
+      var text = tr.textContent.toLowerCase();
+      var kwOk = !kw || key.indexOf(kw) > -1 || text.indexOf(kw) > -1;
+      var ok = typeOk && kwOk;
+      tr.style.display = ok ? '' : 'none';
+      if(ok) shown++;
+    });
+    var label = activeType === 'all' ? '全部类型' : ('类型 ' + activeType);
+    meta.innerHTML = '共 <b>' + shown + '</b> 条示例记录，当前筛选：' + label + (kw ? ' · 关键词「' + kw + '」' : '');
+    emptyNote.hidden = shown > 0;
+  }
+
+  q.addEventListener('input', applyFilter);
+  chips.forEach(function(c){
+    c.addEventListener('click', function(){
+      chips.forEach(function(x){ x.setAttribute('aria-pressed','false'); });
+      c.setAttribute('aria-pressed','true');
+      activeType = c.getAttribute('data-type');
+      applyFilter();
+    });
+  });
+
+  /* ---------- 点赞 ---------- */
+  document.querySelectorAll('.like-btn').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var n = btn.querySelector('.n');
+      var liked = btn.getAttribute('aria-pressed') === 'true';
+      var base = parseInt(btn.getAttribute('data-count'), 10);
+      if(liked){
+        btn.setAttribute('aria-pressed','false');
+        btn.classList.remove('is-liked');
+        n.textContent = base;
+        btn.firstChild.nodeValue = '♡ 有用 ';
+        showToast('已取消标记');
+      }else{
+        btn.setAttribute('aria-pressed','true');
+        btn.classList.add('is-liked');
+        n.textContent = base + 1;
+        btn.firstChild.nodeValue = '♥ 已标记 ';
+        showToast('已标记为有用 +1');
+      }
+    });
+  });
+
+  /* ---------- 收藏 ---------- */
+  document.querySelectorAll('.save-btn').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var saved = btn.getAttribute('aria-pressed') === 'true';
+      if(saved){
+        btn.setAttribute('aria-pressed','false');
+        btn.classList.remove('is-saved');
+        btn.textContent = '☆ 收藏';
+        showToast('已取消收藏');
+      }else{
+        btn.setAttribute('aria-pressed','true');
+        btn.classList.add('is-saved');
+        btn.textContent = '★ 已收藏';
+        showToast('已加入收藏');
+      }
+    });
+  });
+
+  /* ---------- 评论展开 ---------- */
+  var expandBtn = document.getElementById('expandComments');
+  expandBtn.addEventListener('click', function(){
+    var open = expandBtn.getAttribute('aria-expanded') === 'true';
+    document.querySelectorAll('#commentList .extra').forEach(function(li){
+      li.hidden = open;
+    });
+    expandBtn.setAttribute('aria-expanded', open ? 'false' : 'true');
+    expandBtn.textContent = open ? '展开全部交流内容' : '收起交流内容';
+    if(!open) showToast('已展开全部交流内容');
+  });
+
+  /* ---------- 复制链接 ---------- */
+  document.getElementById('copyLink').addEventListener('click', function(){
+    var url = window.location.href;
+    function fallback(){
+      var ta = document.createElement('textarea');
+      ta.value = url;
+      ta.style.position = 'fixed';
+      ta.style.left = '-9999px';
+      document.body.appendChild(ta);
+      ta.select();
+      try{ document.execCommand('copy'); }catch(e){}
+      document.body.removeChild(ta);
+      showToast('链接已复制到剪贴板');
+    }
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(url).then(function(){
+        showToast('链接已复制到剪贴板');
+      }).catch(fallback);
+    }else{
+      fallback();
+    }
+  });
+
+  /* ---------- 分享 / 订阅 ---------- */
+  document.getElementById('shareBtn').addEventListener('click', function(){
+    showToast('分享提示：复制本页链接，发给需要做二级网域查询的伙伴');
+  });
+  document.getElementById('subscribeBtn').addEventListener('click', function(){
+    showToast('订阅成功：后续核验提醒将汇总整理');
+  });
+
+  /* ---------- 回到顶部 ---------- */
+  var toTop = document.getElementById('toTop');
+  window.addEventListener('scroll', function(){
+    if(window.scrollY > 480){ toTop.classList.add('show'); }
+    else{ toTop.classList.remove('show'); }
+  }, {passive:true});
+  toTop.addEventListener('click', function(){
+    window.scrollTo({top:0, behavior:'smooth'});
+  });
+
+  /* ---------- 初始化 ---------- */
+  applyFilter();
+})();
+</script>
+</body>
+</html>
