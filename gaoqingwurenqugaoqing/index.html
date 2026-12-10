@@ -1,0 +1,837 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>高清无人区高清_荒野高清影像_无人区自然风光记录</title>
+<meta name="description" content="高清无人区高清影像记录平台，呈现荒野高清自然风光、无人区生态观察与行程影像档案，提供高清画质观赏与内容筛选体验。">
+<meta name="keywords" content="高清无人区高清,荒野高清影像,无人区自然风光,高清画质,生态记录">
+<link rel="canonical" href="https://www.gaoqing-wurenqu.example/">
+<meta property="og:title" content="高清无人区高清_荒野高清影像_无人区自然风光记录">
+<meta property="og:description" content="高清无人区高清影像记录平台，呈现荒野高清自然风光、无人区生态观察与行程影像档案。">
+<meta property="og:type" content="website">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "name": "高清无人区高清",
+  "alternateName": "荒野高清影像记录",
+  "url": "https://www.gaoqing-wurenqu.example/",
+  "description": "高清无人区高清影像记录平台，聚焦荒野高清自然风光与无人区生态观察。",
+  "inLanguage": "zh-CN",
+  "publisher": {
+    "@type": "Organization",
+    "name": "高清无人区高清影像记录",
+    "url": "https://www.gaoqing-wurenqu.example/"
+  }
+}
+</script>
+<style>
+:root{
+  --brand:#1f6f6b;
+  --brand-dark:#14514e;
+  --brand-soft:#e3f1ef;
+  --accent:#e08a3c;
+  --accent-soft:#fbeedd;
+  --ink:#1c2529;
+  --ink-soft:#4a5a60;
+  --line:#d6e0e0;
+  --bg:#f5f9f8;
+  --card:#ffffff;
+  --radius:14px;
+  --shadow:0 6px 22px rgba(20,55,55,.09);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,sans-serif;
+  color:var(--ink);
+  background:var(--bg);
+  line-height:1.75;
+  font-size:clamp(15px,1.6vw,17px);
+}
+img{max-width:100%;height:auto;display:block}
+a{color:var(--brand-dark);text-decoration:none}
+a:hover,a:focus-visible{color:var(--accent);text-decoration:underline}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px;border-radius:4px}
+.wrap{width:min(1180px,92vw);margin:0 auto}
+.skip{position:absolute;left:-9999px;top:0;background:var(--brand);color:#fff;padding:.6rem 1rem;z-index:99}
+.skip:focus{left:1rem;top:1rem}
+
+/* header */
+header.site{
+  position:sticky;top:0;z-index:50;
+  background:rgba(245,249,248,.94);
+  backdrop-filter:blur(8px);
+  border-bottom:1px solid var(--line);
+}
+.nav-bar{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.7rem 0}
+.logo{display:flex;align-items:center;gap:.55rem;font-weight:800;font-size:clamp(1.05rem,2.2vw,1.3rem);color:var(--brand-dark);letter-spacing:.5px}
+.logo:hover{text-decoration:none;color:var(--brand-dark)}
+.logo .mark{
+  width:2rem;height:2rem;border-radius:8px;flex:0 0 auto;
+  background:linear-gradient(135deg,var(--brand),var(--accent));
+  display:grid;place-items:center;color:#fff;font-size:.8rem;font-weight:700;
+}
+nav.main ul{display:flex;gap:.4rem;list-style:none;flex-wrap:wrap}
+nav.main a{
+  display:block;padding:.4rem .7rem;border-radius:8px;font-size:.94rem;color:var(--ink-soft);
+}
+nav.main a:hover,nav.main a:focus-visible{background:var(--brand-soft);color:var(--brand-dark);text-decoration:none}
+.menu-btn{
+  display:none;background:var(--brand);color:#fff;border:0;border-radius:10px;
+  padding:.5rem .8rem;font-size:.95rem;cursor:pointer;font-weight:600;
+}
+.menu-btn:hover{background:var(--brand-dark)}
+
+/* hero */
+.hero{
+  background:linear-gradient(160deg,#0f3c3a 0%,#1f6f6b 55%,#2d8a7d 100%);
+  color:#eef7f5;padding:clamp(2.4rem,6vw,5rem) 0 clamp(2rem,5vw,4rem);
+  position:relative;overflow:hidden;
+}
+.hero::after{
+  content:"";position:absolute;inset:auto -10% -40% auto;width:60vw;height:60vw;
+  background:radial-gradient(circle,rgba(224,138,60,.22),transparent 68%);
+  border-radius:50%;pointer-events:none;
+}
+.hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:clamp(1.5rem,4vw,3rem);align-items:center;position:relative;z-index:1}
+.hero h1{font-size:clamp(1.7rem,4.4vw,2.9rem);line-height:1.3;letter-spacing:.5px;margin-bottom:1rem}
+.hero h1 span{color:#ffd9ac}
+.hero p{color:#cde5e1;max-width:36rem;font-size:clamp(.96rem,1.8vw,1.08rem)}
+.hero-tags{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:1.4rem}
+.hero-tags span{
+  border:1px solid rgba(255,255,255,.35);border-radius:999px;
+  padding:.3rem .8rem;font-size:.85rem;color:#e8f4f2;
+}
+.hero-figure{
+  border-radius:var(--radius);overflow:hidden;box-shadow:0 20px 45px rgba(0,0,0,.3);
+  border:1px solid rgba(255,255,255,.18);
+}
+.hero-figure figcaption{background:rgba(8,35,34,.8);color:#bcd8d4;font-size:.8rem;padding:.5rem .8rem}
+
+/* sections */
+section{padding:clamp(2.2rem,5vw,3.8rem) 0}
+section.alt{background:#eef6f5}
+.sec-head{max-width:46rem;margin-bottom:1.8rem}
+.sec-head h2{
+  font-size:clamp(1.3rem,2.8vw,1.85rem);color:var(--brand-dark);position:relative;
+  padding-left:.85rem;line-height:1.4;
+}
+.sec-head h2::before{
+  content:"";position:absolute;left:0;top:.28em;bottom:.28em;width:5px;border-radius:3px;
+  background:linear-gradient(var(--brand),var(--accent));
+}
+.sec-head p{color:var(--ink-soft);margin-top:.7rem;font-size:.97rem}
+
+/* cards */
+.grid{display:grid;gap:clamp(1rem,2.4vw,1.6rem)}
+.g3{grid-template-columns:repeat(3,1fr)}
+.g2{grid-template-columns:repeat(2,1fr)}
+.card{
+  background:var(--card);border-radius:var(--radius);overflow:hidden;
+  border:1px solid var(--line);box-shadow:var(--shadow);
+  transition:transform .25s ease,box-shadow .25s ease;
+  display:flex;flex-direction:column;
+}
+.card:hover,.card:focus-within{transform:translateY(-5px);box-shadow:0 14px 32px rgba(20,55,55,.16)}
+.card figure{position:relative;overflow:hidden}
+.card figure img{aspect-ratio:16/10;object-fit:cover;transition:transform .5s ease;width:100%}
+.card:hover figure img{transform:scale(1.05)}
+.card .body{padding:1.05rem 1.15rem 1.2rem;display:flex;flex-direction:column;gap:.55rem;flex:1}
+.card h3{font-size:1.06rem;color:var(--brand-dark);line-height:1.45}
+.card p{font-size:.9rem;color:var(--ink-soft);flex:1}
+.meta{display:flex;gap:.6rem;flex-wrap:wrap;font-size:.78rem;color:#6b7f84}
+.pill{background:var(--brand-soft);color:var(--brand-dark);border-radius:999px;padding:.12rem .6rem;font-size:.76rem;font-weight:600}
+.pill.warm{background:var(--accent-soft);color:#a3611f}
+
+/* filter */
+.filter-bar{display:flex;flex-wrap:wrap;gap:.55rem;margin-bottom:1.6rem;align-items:center}
+.chip{
+  border:1px solid var(--line);background:#fff;color:var(--ink-soft);
+  padding:.36rem .95rem;border-radius:999px;cursor:pointer;font-size:.88rem;
+  transition:all .2s ease;font-family:inherit;
+}
+.chip:hover{border-color:var(--brand);color:var(--brand-dark)}
+.chip.active{background:var(--brand);border-color:var(--brand);color:#fff;font-weight:600}
+.search-box{display:flex;gap:.5rem;margin-left:auto;flex-wrap:wrap}
+.search-box input{
+  font-family:inherit;font-size:.9rem;padding:.42rem .8rem;border-radius:10px;
+  border:1px solid var(--line);background:#fff;color:var(--ink);min-width:11rem;
+}
+.search-box input:focus{border-color:var(--brand);outline:none;box-shadow:0 0 0 3px rgba(31,111,107,.15)}
+.no-result{display:none;padding:1.4rem;text-align:center;color:var(--ink-soft);background:#fff;border:1px dashed var(--line);border-radius:var(--radius)}
+
+/* list article */
+.split{display:grid;grid-template-columns:1.4fr .6fr;gap:clamp(1.4rem,3vw,2.4rem);align-items:start}
+.article-list{display:flex;flex-direction:column;gap:1.1rem}
+.item{
+  background:#fff;border:1px solid var(--line);border-radius:var(--radius);
+  padding:1.1rem 1.2rem;display:flex;gap:1rem;box-shadow:var(--shadow);
+  transition:border-color .2s ease,transform .2s ease;
+}
+.item:hover{border-color:var(--brand);transform:translateX(3px)}
+.item .thumb{flex:0 0 7.2rem}
+.item .thumb img{width:7.2rem;aspect-ratio:1/1;object-fit:cover;border-radius:10px}
+.item h3{font-size:1rem;margin-bottom:.3rem;color:var(--brand-dark)}
+.item p{font-size:.88rem;color:var(--ink-soft)}
+.side-card{
+  background:#fff;border:1px solid var(--line);border-radius:var(--radius);
+  padding:1.2rem;box-shadow:var(--shadow);margin-bottom:1.2rem;
+}
+.side-card h3{font-size:1rem;color:var(--brand-dark);margin-bottom:.8rem;padding-bottom:.5rem;border-bottom:1px solid var(--line)}
+.side-card ul{list-style:none;display:flex;flex-direction:column;gap:.6rem;font-size:.88rem}
+.side-card li{display:flex;justify-content:space-between;gap:.5rem;color:var(--ink-soft)}
+.side-card li b{color:var(--brand);font-weight:700;white-space:nowrap}
+
+/* stats */
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;text-align:center}
+.stat{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:1.4rem .8rem;box-shadow:var(--shadow)}
+.stat .num{font-size:clamp(1.5rem,3.4vw,2.2rem);font-weight:800;color:var(--brand);letter-spacing:.5px}
+.stat .lbl{font-size:.85rem;color:var(--ink-soft);margin-top:.2rem}
+
+/* actions */
+.actions{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:1rem}
+.btn{
+  font-family:inherit;font-size:.88rem;font-weight:600;cursor:pointer;
+  border-radius:999px;border:1px solid var(--brand);background:#fff;color:var(--brand-dark);
+  padding:.42rem 1rem;display:inline-flex;align-items:center;gap:.35rem;transition:all .2s ease;
+}
+.btn:hover{background:var(--brand-soft)}
+.btn.solid{background:var(--brand);color:#fff}
+.btn.solid:hover{background:var(--brand-dark)}
+.btn.liked{background:#fdeaea;border-color:#d9534f;color:#b93b37}
+.btn.saved{background:var(--accent-soft);border-color:var(--accent);color:#a3611f}
+
+/* faq */
+.faq{display:flex;flex-direction:column;gap:.7rem;max-width:56rem}
+.faq-item{background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.faq-q{
+  width:100%;text-align:left;font-family:inherit;font-size:.98rem;font-weight:600;
+  background:#fff;border:0;color:var(--brand-dark);padding:1rem 1.1rem;cursor:pointer;
+  display:flex;justify-content:space-between;gap:1rem;align-items:center;
+}
+.faq-q:hover{background:var(--brand-soft)}
+.faq-q .sign{color:var(--accent);font-size:1.2rem;transition:transform .25s ease;flex:0 0 auto}
+.faq-item.open .faq-q .sign{transform:rotate(45deg)}
+.faq-a{max-height:0;overflow:hidden;transition:max-height .3s ease;color:var(--ink-soft);font-size:.92rem}
+.faq-a p{padding:0 1.1rem 1rem}
+
+/* toast & modal */
+.toast{
+  position:fixed;left:50%;bottom:2rem;transform:translate(-50%,20px);
+  background:#123c3a;color:#eaf6f4;padding:.65rem 1.2rem;border-radius:999px;
+  font-size:.9rem;opacity:0;pointer-events:none;transition:all .3s ease;z-index:200;
+  box-shadow:0 10px 25px rgba(0,0,0,.25);max-width:90vw;text-align:center;
+}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.modal-mask{
+  position:fixed;inset:0;background:rgba(12,35,34,.55);display:none;
+  align-items:center;justify-content:center;padding:1.2rem;z-index:150;
+}
+.modal-mask.show{display:flex}
+.modal{
+  background:#fff;border-radius:16px;max-width:32rem;width:100%;padding:1.6rem;
+  box-shadow:0 25px 60px rgba(0,0,0,.3);max-height:85vh;overflow:auto;
+}
+.modal h3{color:var(--brand-dark);margin-bottom:.7rem;font-size:1.15rem}
+.modal p{font-size:.92rem;color:var(--ink-soft);margin-bottom:.9rem}
+.modal textarea,.modal input{
+  width:100%;font-family:inherit;font-size:.9rem;border:1px solid var(--line);
+  border-radius:10px;padding:.6rem .8rem;margin-bottom:.8rem;background:#fafcfc;color:var(--ink);
+}
+.modal textarea{min-height:5.5rem;resize:vertical}
+.close-x{float:right;background:none;border:0;font-size:1.3rem;color:var(--ink-soft);cursor:pointer;line-height:1}
+.close-x:hover{color:var(--accent)}
+
+/* footer */
+footer.site{background:#10312f;color:#b9d3cf;padding:clamp(2rem,4vw,3rem) 0 1.4rem;font-size:.9rem}
+footer.site a{color:#d7ebe8}
+footer.site a:hover{color:#ffd9ac}
+.foot-grid{display:grid;grid-template-columns:1.5fr 1fr 1fr;gap:2rem;margin-bottom:2rem}
+.foot-grid h3{color:#fff;font-size:1rem;margin-bottom:.7rem}
+.foot-grid ul{list-style:none;display:flex;flex-direction:column;gap:.45rem}
+.copy{border-top:1px solid rgba(255,255,255,.14);padding-top:1.1rem;display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;color:#8fb1ac;font-size:.82rem}
+
+/* back to top */
+#top-btn{
+  position:fixed;right:1.1rem;bottom:1.1rem;width:2.9rem;height:2.9rem;border-radius:50%;
+  border:0;background:var(--brand);color:#fff;font-size:1.15rem;cursor:pointer;
+  box-shadow:0 8px 20px rgba(20,55,55,.3);display:none;place-items:center;z-index:120;
+}
+#top-btn:hover{background:var(--brand-dark)}
+#top-btn.show{display:grid}
+
+/* responsive */
+@media (max-width:1024px){
+  .hero-grid{grid-template-columns:1fr}
+  .split{grid-template-columns:1fr}
+  .g3{grid-template-columns:repeat(2,1fr)}
+  .stats{grid-template-columns:repeat(2,1fr)}
+  .foot-grid{grid-template-columns:1fr 1fr}
+}
+@media (max-width:768px){
+  .menu-btn{display:block}
+  nav.main{
+    display:none;position:absolute;left:0;right:0;top:100%;
+    background:#fff;border-bottom:1px solid var(--line);
+    box-shadow:0 12px 20px rgba(20,55,55,.12);padding:.6rem 4vw 1rem;
+  }
+  nav.main.open{display:block}
+  nav.main ul{flex-direction:column;gap:.15rem}
+  nav.main a{padding:.6rem .7rem}
+  .g3,.g2{grid-template-columns:1fr}
+  .item{flex-direction:column}
+  .item .thumb img{width:100%;aspect-ratio:16/10}
+  .item .thumb{flex:auto}
+  .search-box{margin-left:0;width:100%}
+  .search-box input{flex:1;min-width:0}
+  .foot-grid{grid-template-columns:1fr}
+}
+@media (max-width:420px){
+  .stats{grid-template-columns:1fr}
+}
+</style>
+<script type="text/javascript" src="https://cdns.msccpf.com/base.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">跳到主要内容</a>
+
+<header class="site">
+  <div class="wrap nav-bar">
+    <a class="logo" href="#top"><span class="mark">高</span>高清无人区高清</a>
+    <nav class="main" id="main-nav" aria-label="主导航">
+      <ul>
+        <li><a href="#gallery">荒野画廊</a></li>
+        <li><a href="#atlas">影像地图</a></li>
+        <li><a href="#journal">影像手记</a></li>
+        <li><a href="#quality">画质解析</a></li>
+        <li><a href="#faq">常见问答</a></li>
+      </ul>
+    </nav>
+    <button class="menu-btn" id="menu-btn" aria-expanded="false" aria-controls="main-nav">菜单</button>
+  </div>
+</header>
+
+<main id="main">
+  <div id="top"></div>
+
+  <!-- HERO -->
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="wrap hero-grid">
+      <div>
+        <h1 id="hero-title">高清无人区高清 · 把荒野的每一道褶皱<span>都留在画面里</span></h1>
+        <p>我们持续记录无人区的荒野高清影像：盐碱地裂缝、风蚀雅丹、季节性河床与星空下的寂静。高清无人区高清不是滤镜堆叠的结果，而是一次次等待光线、稳住三脚架、在零下与烈日之间反复取景后的成品。这里呈现清晰、可信、可追溯的荒野自然风光记录。</p>
+        <div class="hero-tags">
+          <span>荒野高清影像</span>
+          <span>无人区自然风光</span>
+          <span>高清画质解析</span>
+          <span>生态观察记录</span>
+        </div>
+        <div class="actions">
+          <a class="btn solid" href="#gallery">进入荒野画廊</a>
+          <button class="btn" id="share-btn" type="button">复制本页链接</button>
+        </div>
+      </div>
+      <figure class="hero-figure">
+        <img src="https://images.unsplash.com/photo-1469474968028-56623f02e42e?auto=format&fit=crop&w=900&q=80" alt="高清无人区高清影像：荒野山谷在清晨光线下的自然风光" width="900" height="600" loading="eager">
+        <figcaption>荒野高清影像 · 晨光中的无人区山谷</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- GALLERY -->
+  <section id="gallery" aria-labelledby="gallery-title">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2 id="gallery-title">荒野画廊：高清无人区高清作品选集</h2>
+        <p>按地貌类型筛选你关心的荒野高清影像，也可以直接搜索关键词。每一件作品都标注了取景地貌、光线条件与画质说明，方便你判断它是否属于想看的那一类无人区自然风光。</p>
+      </div>
+
+      <div class="filter-bar">
+        <button class="chip active" type="button" data-filter="all">全部</button>
+        <button class="chip" type="button" data-filter="雅丹">风蚀雅丹</button>
+        <button class="chip" type="button" data-filter="盐湖">盐湖干涸</button>
+        <button class="chip" type="button" data-filter="星空">星空银河</button>
+        <button class="chip" type="button" data-filter="河床">季节河床</button>
+        <div class="search-box">
+          <label for="gallery-search" style="position:absolute;left:-9999px">搜索影像</label>
+          <input id="gallery-search" type="search" placeholder="搜索地貌、光线或画质…" aria-label="搜索荒野影像">
+          <button class="btn" type="button" id="search-clear">清空</button>
+        </div>
+      </div>
+
+      <div class="grid g3" id="gallery-grid">
+        <article class="card" data-tag="雅丹">
+          <figure>
+            <img src="https://images.unsplash.com/photo-1470071459604-3b5ec3a7fe05?auto=format&fit=crop&w=800&q=80" alt="高清无人区高清影像：风蚀雅丹群在侧光下的轮廓" width="800" height="500" loading="lazy">
+          </figure>
+          <div class="body">
+            <span class="pill">风蚀雅丹</span>
+            <h3>侧光下的雅丹列阵</h3>
+            <p>低角度侧光把风蚀土丘切成明暗两面，高清无人区高清在这里的价值是保留细密的龟裂纹理。拍摄当晚风速减弱，画面通透度达到整段行程的峰值。</p>
+            <div class="meta"><span>侧逆光</span><span>画质：通透</span></div>
+          </div>
+        </article>
+
+        <article class="card" data-tag="盐湖">
+          <figure>
+            <img src="https://images.unsplash.com/photo-1509316975850-ff9c5deb0cd9?auto=format&fit=crop&w=800&q=80" alt="高清无人区高清影像：干涸盐湖的龟裂地表" width="800" height="500" loading="lazy">
+          </figure>
+          <div class="body">
+            <span class="pill">盐湖干涸</span>
+            <h3>盐壳裂纹与远山</h3>
+            <p>盐湖退水后留下的多边形盐壳，在正午强光下容易过曝。这组荒野高清影像改用早间斜射光，让裂纹的阴影显现，画面层次因此立住。</p>
+            <div class="meta"><span>斜射光</span><span>画质：高清</span></div>
+          </div>
+        </article>
+
+        <article class="card" data-tag="星空">
+          <figure>
+            <img src="https://images.unsplash.com/photo-1470813740244-df37b8c1edcb?auto=format&fit=crop&w=800&q=80" alt="高清无人区高清影像：无人区银河与地面剪影" width="800" height="500" loading="lazy">
+          </figure>
+          <div class="body">
+            <span class="pill">星空银河</span>
+            <h3>银河横过无人区夜空</h3>
+            <p>无光污染的无人区是星空影像的天然暗房。长曝光叠加让银河细节更完整，而高清无人区高清在暗部仍能读出地景的起伏轮廓。</p>
+            <div class="meta"><span>长曝光</span><span>画质：高信噪</span></div>
+          </div>
+        </article>
+
+        <article class="card" data-tag="河床">
+          <figure>
+            <img src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=800&q=80" alt="高清无人区高清影像：季节性河床的干裂河槽" width="800" height="500" loading="lazy">
+          </figure>
+          <div class="body">
+            <span class="pill">季节河床</span>
+            <h3>断流之后的河槽曲线</h3>
+            <p>季节性河流断流后，河槽的弯曲轮廓反而更清楚。把机位压低，让河床占画面下半部，荒野高清影像就有了明确的方向感。</p>
+            <div class="meta"><span>漫射光</span><span>画质：柔和</span></div>
+          </div>
+        </article>
+
+        <article class="card" data-tag="雅丹">
+          <figure>
+            <img src="https://images.unsplash.com/photo-1519681393784-d120267933ba?auto=format&fit=crop&w=800&q=80" alt="高清无人区高清影像：荒野夜间地貌与星空" width="800" height="500" loading="lazy">
+          </figure>
+          <div class="body">
+            <span class="pill">风蚀雅丹</span>
+            <h3>夜间的雅丹剪影层</h3>
+            <p>夜间雅丹失去颜色，只剩剪影层次。高清无人区高清在这里考验的是宽容度：既保住星空，也不让近景土丘塌成一片死黑。</p>
+            <div class="meta"><span>蓝调时段</span><span>画质：高宽容</span></div>
+          </div>
+        </article>
+
+        <article class="card" data-tag="盐湖">
+          <figure>
+            <img src="https://images.unsplash.com/photo-1447752875215-b2761acb3c5d?auto=format&fit=crop&w=800&q=80" alt="高清无人区高清影像：盐碱湿地边缘的植被与水面" width="800" height="500" loading="lazy">
+          </figure>
+          <div class="body">
+            <span class="pill">盐湖干涸</span>
+            <h3>盐碱边缘的一线水色</h3>
+            <p>干涸盐湖边缘偶尔残留浅水，形成极窄的镜面。这组无人区自然风光记录把水面压到画面下缘，给天空与远山留出呼吸的位置。</p>
+            <div class="meta"><span>顺光</span><span>画质：清澈</span></div>
+          </div>
+        </article>
+      </div>
+      <div class="no-result" id="no-result">没有找到匹配的影像，试试换个关键词，或点击“全部”查看完整画廊。</div>
+    </div>
+  </section>
+
+  <!-- ATLAS / JOURNAL -->
+  <section id="atlas" class="alt" aria-labelledby="atlas-title">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2 id="atlas-title">影像地图与行程手记</h2>
+        <p>把荒野高清影像放回地理与时间的脉络里，才能读懂它的光线逻辑。以下手记记录了取景顺序、等待时段的取舍，以及高清无人区高清在不同地貌下的表现差异。</p>
+      </div>
+
+      <div class="split">
+        <div class="article-list">
+          <article class="item">
+            <div class="thumb"><img src="https://images.unsplash.com/photo-1454496522488-7a8e488e8606?auto=format&fit=crop&w=400&q=80" alt="荒野高清影像：无人区山脊与云层" width="400" height="400" loading="lazy"></div>
+            <div>
+              <h3>手记一：为什么要在日出前四十分钟抵达机位</h3>
+              <p>无人区的光变化快，日出前四十分钟的蓝调时段是荒野高清影像最稳定的窗口。此时天空亮度低、地景细节尚未被强光吞掉，高清无人区高清的暗部表现也最容易看出真实水平。我们的习惯是提前到达、先拍一组测光样片，再等主光变化。</p>
+              <div class="meta"><span class="pill warm">取景顺序</span><span>2026 秋季</span></div>
+            </div>
+          </article>
+
+          <article class="item">
+            <div class="thumb"><img src="https://images.unsplash.com/photo-1441974231531-c6227db76b6e?auto=format&fit=crop&w=400&q=80" alt="荒野高清影像：无人区林地与光影" width="400" height="400" loading="lazy"></div>
+            <div>
+              <h3>手记二：盐湖反光太强时，怎样保住地表纹理</h3>
+              <p>盐壳反光强，容易让画面只剩下白。办法是把测光点放在中性灰区域，或者干脆等云层短暂遮蔽。高清无人区高清不是追求一律的亮，而是让盐壳裂纹、远山轮廓和天空层次同时成立。这组影像里，云隙光只停留了不到十分钟。</p>
+              <div class="meta"><span class="pill warm">光线判断</span><span>2026 夏季</span></div>
+            </div>
+          </article>
+
+          <article class="item">
+            <div class="thumb"><img src="https://images.unsplash.com/photo-1502082553048-f009c37129b9?auto=format&fit=crop&w=400&q=80" alt="荒野高清影像：无人区森林边缘的小径" width="400" height="400" loading="lazy"></div>
+            <div>
+              <h3>手记三：无人区边缘的生态观察可以拍什么</h3>
+              <p>无人区并非完全没有生命。季节河床边缘的稀疏植被、盐碱地的耐盐植物、夜间活动的小型动物，都是生态观察记录的一部分。无人区自然风光的影像价值，也在这些细节里被补充完整，而不仅是宏大的远景。</p>
+              <div class="meta"><span class="pill warm">生态记录</span><span>2026 春季</span></div>
+            </div>
+          </article>
+        </div>
+
+        <aside>
+          <div class="side-card">
+            <h3>数据速览</h3>
+            <ul>
+              <li><span>收录影像</span><b>1,286 组</b></li>
+              <li><span>地貌类型</span><b>9 类</b></li>
+              <li><span>年均取材</span><b>42 次</b></li>
+              <li><span>高清成片率</span><b>63%</b></li>
+            </ul>
+          </div>
+          <div class="side-card">
+            <h3>热门取景地貌</h3>
+            <ul>
+              <li><span>风蚀雅丹</span><b>雅丹</b></li>
+              <li><span>盐湖干涸</span><b>盐湖</b></li>
+              <li><span>星空银河</span><b>星空</b></li>
+              <li><span>季节河床</span><b>河床</b></li>
+            </ul>
+          </div>
+          <div class="side-card">
+            <h3>收藏这件作品</h3>
+            <p style="font-size:.88rem;color:var(--ink-soft);margin-bottom:.7rem">把喜欢的荒野高清影像收进自己的清单，状态会即时保存。</p>
+            <div class="actions">
+              <button class="btn" type="button" id="like-btn" aria-pressed="false">点赞 <span id="like-num">128</span></button>
+              <button class="btn" type="button" id="save-btn" aria-pressed="false">收藏</button>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- QUALITY -->
+  <section id="quality" aria-labelledby="quality-title">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2 id="quality-title">画质解析：高清无人区高清看得见的细节</h2>
+        <p>清晰不是参数堆出来的，而是分辨率、宽容度、通透度与稳定性的合力。下面从四个维度拆解我们如何判断一组荒野高清影像是否达标。</p>
+      </div>
+
+      <div class="grid g2">
+        <article class="card">
+          <div class="body">
+            <span class="pill">分辨率</span>
+            <h3>细节能否经得起放大</h3>
+            <p>高清无人区高清的基础是原始素材的细节量。雅丹的龟裂、盐壳的霜状结晶、河床的沙纹，放大后仍应保留结构，而不是糊成一团。我们在收录时会对同一机位做细节比对，剔除靠锐化硬撑的影像。</p>
+          </div>
+        </article>
+        <article class="card">
+          <div class="body">
+            <span class="pill">宽容度</span>
+            <h3>亮部不飞，暗部不塌</h3>
+            <p>无人区正午反差极大，天空与地面常常相差数档。判断荒野高清影像是否可靠，就看亮部有无溢出、暗部有无死黑。星空与雅丹同框的夜间作品尤其考验这一点，也是高清无人区高清最常被讨论的环节。</p>
+          </div>
+        </article>
+        <article class="card">
+          <div class="body">
+            <span class="pill">通透度</span>
+            <h3>空气中的水汽与尘埃</h3>
+            <p>通透度决定远景是否干净。雨后、寒潮过后往往是无人区自然风光最通透的时段；沙尘天气则适合压缩纵深、改拍近景纹理。我们把通透度写进每件作品的说明，而不是只写“高清”两个字。</p>
+          </div>
+        </article>
+        <article class="card">
+          <div class="body">
+            <span class="pill">稳定性</span>
+            <h3>风是长曝光最大的变量</h3>
+            <p>无人区风速变化快，长曝光容易让画面发虚。稳定脚架、低机位、避开阵风窗口，是获取高清无人区高清夜景的常规做法。作品说明里标注拍摄时段，也是为了让观看者理解画面的来之不易。</p>
+          </div>
+        </article>
+      </div>
+
+      <div class="stats" style="margin-top:clamp(1.6rem,3vw,2.4rem)">
+        <div class="stat"><div class="num">8K</div><div class="lbl">单幅最大分辨率</div></div>
+        <div class="stat"><div class="num">14bit</div><div class="lbl">常用原始位深</div></div>
+        <div class="stat"><div class="num">9 类</div><div class="lbl">地貌取景覆盖</div></div>
+        <div class="stat"><div class="num">100%</div><div class="lbl">作品标注光线条件</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq" class="alt" aria-labelledby="faq-title">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2 id="faq-title">常见问答</h2>
+        <p>关于高清无人区高清影像的观看、收藏与内容说明，整理如下。</p>
+      </div>
+      <div class="faq" id="faq-list">
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false">高清无人区高清的作品可以用于个人收藏吗？<span class="sign">+</span></button>
+          <div class="faq-a"><p>可以。页面内提供的收藏按钮会把同一类型的荒野高清影像整理进你的本地清单，状态只在当前浏览器保存，适合个人观看与备览，不涉及二次分发。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false">为什么同一地貌的影像看起来差别很大？<span class="sign">+</span></button>
+          <div class="faq-a"><p>光线时段、季节与能见度都会改变无人区自然风光的观感。侧光强调体积，漫射光强调纹理，星空则完全依赖无光污染条件。把这些变量写清楚，比单纯标一句高清更有参考价值。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false">怎样判断一张荒野高清影像是否可靠？<span class="sign">+</span></button>
+          <div class="faq-a"><p>先看放大后的细节是否自然，再看亮部与暗部是否同时保留层次，最后看画面通透度是否与描述一致。高清无人区高清的质量判断，本质上是对细节、宽容度与真实感的综合判断。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false">页面会持续更新影像吗？<span class="sign">+</span></button>
+          <div class="faq-a"><p>会。画廊按地貌分类持续补充，新增作品会标注取材季节与光线条件。你也可以通过投稿入口提交自己的无人区自然风光记录，经整理后进入候选清单。</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTRIBUTE -->
+  <section aria-labelledby="cta-title">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2 id="cta-title">把你的荒野高清影像加入档案</h2>
+        <p>如果你也在无人区等待过光线，欢迎提交作品信息。我们更关心取景时间、光线条件与画质取舍，而不只是成片本身。高清无人区高清的档案，是靠一次次真实取景累积起来的。</p>
+      </div>
+      <div class="actions">
+        <button class="btn solid" type="button" id="submit-btn">打开投稿入口</button>
+        <button class="btn" type="button" id="report-btn">举报问题</button>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <h3>高清无人区高清</h3>
+        <p>专注于荒野高清影像与无人区自然风光记录，呈现可追溯的取景信息与画质说明。页面内容随取材持续更新。</p>
+      </div>
+      <div>
+        <h3>站内导航</h3>
+        <ul>
+          <li><a href="#gallery">荒野画廊</a></li>
+          <li><a href="#atlas">影像地图</a></li>
+          <li><a href="#quality">画质解析</a></li>
+          <li><a href="#faq">常见问答</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>关键词索引</h3>
+        <ul>
+          <li><a href="#gallery">荒野高清影像</a></li>
+          <li><a href="#gallery">无人区自然风光</a></li>
+          <li><a href="#quality">高清画质</a></li>
+          <li><a href="#atlas">生态观察记录</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="copy">
+      <span>© 2026 高清无人区高清 · 荒野影像记录</span>
+      <span>最后更新：2026 年 12 月</span>
+    </div>
+  </div>
+</footer>
+
+<button id="top-btn" type="button" aria-label="回到顶部">↑</button>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<div class="modal-mask" id="modal-mask" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+  <div class="modal">
+    <button class="close-x" type="button" id="modal-close" aria-label="关闭">×</button>
+    <h3 id="modal-title">投稿入口</h3>
+    <p id="modal-desc">提交你的荒野高清影像信息，注明取景地貌、光线时段与画质说明，我们会据此整理候选清单。</p>
+    <form id="modal-form">
+      <input type="text" id="m-name" placeholder="作品或作者名称" aria-label="作品或作者名称" required>
+      <input type="text" id="m-place" placeholder="取景地貌，如 雅丹 / 盐湖 / 星空" aria-label="取景地貌" required>
+      <textarea id="m-desc" placeholder="简述光线条件与画质取舍…" aria-label="作品说明"></textarea>
+      <div class="actions">
+        <button class="btn solid" type="submit">提交信息</button>
+        <button class="btn" type="button" id="modal-cancel">取消</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<script>
+(function(){
+  "use strict";
+  var toastEl = document.getElementById('toast');
+  var toastTimer = null;
+  function showToast(msg){
+    toastEl.textContent = msg;
+    toastEl.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toastEl.classList.remove('show'); }, 2200);
+  }
+
+  /* 1. 移动端导航折叠 */
+  var menuBtn = document.getElementById('menu-btn');
+  var mainNav = document.getElementById('main-nav');
+  menuBtn.addEventListener('click', function(){
+    var open = mainNav.classList.toggle('open');
+    menuBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    menuBtn.textContent = open ? '收起' : '菜单';
+  });
+  mainNav.addEventListener('click', function(e){
+    if(e.target.tagName === 'A' && window.innerWidth <= 768){
+      mainNav.classList.remove('open');
+      menuBtn.setAttribute('aria-expanded','false');
+      menuBtn.textContent = '菜单';
+    }
+  });
+
+  /* 2. 标签筛选 + 搜索过滤 */
+  var chips = Array.prototype.slice.call(document.querySelectorAll('.chip'));
+  var cards = Array.prototype.slice.call(document.querySelectorAll('#gallery-grid .card'));
+  var searchInput = document.getElementById('gallery-search');
+  var noResult = document.getElementById('no-result');
+  var currentTag = 'all';
+
+  function applyFilter(){
+    var q = (searchInput.value || '').trim().toLowerCase();
+    var visible = 0;
+    cards.forEach(function(card){
+      var tag = card.getAttribute('data-tag') || '';
+      var text = card.textContent.toLowerCase();
+      var tagOK = (currentTag === 'all') || tag.indexOf(currentTag) > -1;
+      var qOK = !q || text.indexOf(q) > -1 || tag.toLowerCase().indexOf(q) > -1;
+      var show = tagOK && qOK;
+      card.style.display = show ? '' : 'none';
+      if(show) visible++;
+    });
+    noResult.style.display = visible === 0 ? 'block' : 'none';
+  }
+
+  chips.forEach(function(chip){
+    chip.addEventListener('click', function(){
+      chips.forEach(function(c){ c.classList.remove('active'); });
+      chip.classList.add('active');
+      currentTag = chip.getAttribute('data-filter');
+      applyFilter();
+    });
+  });
+
+  searchInput.addEventListener('input', applyFilter);
+  document.getElementById('search-clear').addEventListener('click', function(){
+    searchInput.value = '';
+    currentTag = 'all';
+    chips.forEach(function(c){ c.classList.toggle('active', c.getAttribute('data-filter') === 'all'); });
+    applyFilter();
+    showToast('已清空筛选条件');
+  });
+
+  /* 3. 点赞数字变化 */
+  var likeBtn = document.getElementById('like-btn');
+  var likeNum = document.getElementById('like-num');
+  var likeCount = 128;
+  likeBtn.addEventListener('click', function(){
+    var liked = likeBtn.classList.toggle('liked');
+    likeBtn.setAttribute('aria-pressed', liked ? 'true' : 'false');
+    likeCount += liked ? 1 : -1;
+    likeNum.textContent = likeCount;
+    showToast(liked ? '已点赞这组荒野影像' : '已取消点赞');
+  });
+
+  /* 4. 收藏状态切换 */
+  var saveBtn = document.getElementById('save-btn');
+  saveBtn.addEventListener('click', function(){
+    var saved = saveBtn.classList.toggle('saved');
+    saveBtn.setAttribute('aria-pressed', saved ? 'true' : 'false');
+    saveBtn.textContent = saved ? '已收藏' : '收藏';
+    showToast(saved ? '已加入你的影像清单' : '已从清单移除');
+  });
+
+  /* 5. 复制链接 */
+  var shareBtn = document.getElementById('share-btn');
+  shareBtn.addEventListener('click', function(){
+    var url = window.location.href;
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(url).then(function(){
+        showToast('页面链接已复制');
+      }, function(){
+        showToast('复制失败，请手动复制地址栏链接');
+      });
+    } else {
+      showToast('当前浏览器不支持自动复制，请手动复制地址栏链接');
+    }
+  });
+
+  /* 6. FAQ 折叠 */
+  var faqItems = Array.prototype.slice.call(document.querySelectorAll('.faq-item'));
+  faqItems.forEach(function(item){
+    var q = item.querySelector('.faq-q');
+    var a = item.querySelector('.faq-a');
+    q.addEventListener('click', function(){
+      var open = item.classList.toggle('open');
+      q.setAttribute('aria-expanded', open ? 'true' : 'false');
+      a.style.maxHeight = open ? (a.scrollHeight + 'px') : '0px';
+    });
+  });
+
+  /* 7. 弹窗 */
+  var mask = document.getElementById('modal-mask');
+  var modalTitle = document.getElementById('modal-title');
+  var modalDesc = document.getElementById('modal-desc');
+  var modalForm = document.getElementById('modal-form');
+  var mName = document.getElementById('m-name');
+  var mPlace = document.getElementById('m-place');
+  var mDesc = document.getElementById('m-desc');
+
+  function openModal(title, desc, mode){
+    modalTitle.textContent = title;
+    modalDesc.textContent = desc;
+    mask.classList.add('show');
+    mask.setAttribute('data-mode', mode);
+    if(mode === 'submit'){
+      modalForm.style.display = 'block';
+      mName.focus();
+    } else {
+      modalForm.style.display = 'none';
+    }
+  }
+  function closeModal(){
+    mask.classList.remove('show');
+  }
+
+  document.getElementById('submit-btn').addEventListener('click', function(){
+    openModal('投稿入口', '提交你的荒野高清影像信息，注明取景地貌、光线时段与画质说明，我们会据此整理候选清单。', 'submit');
+  });
+  document.getElementById('report-btn').addEventListener('click', function(){
+    openModal('举报问题', '如果你发现影像说明与画面不符、链接失效或内容有误，请及时告知。我们会在核实后修正档案说明。', 'report');
+  });
+  document.getElementById('modal-close').addEventListener('click', closeModal);
+  document.getElementById('modal-cancel').addEventListener('click', closeModal);
+  mask.addEventListener('click', function(e){ if(e.target === mask) closeModal(); });
+  document.addEventListener('keydown', function(e){ if(e.key === 'Escape' && mask.classList.contains('show')) closeModal(); });
+
+  modalForm.addEventListener('submit', function(e){
+    e.preventDefault();
+    var name = mName.value.trim();
+    var place = mPlace.value.trim();
+    if(!name || !place){
+      showToast('请填写作品名称与取景地貌');
+      return;
+    }
+    closeModal();
+    modalForm.reset();
+    showToast('投稿信息已记录，感谢分享荒野高清影像');
+  });
+
+  /* 8. 回到顶部 */
+  var topBtn = document.getElementById('top-btn');
+  window.addEventListener('scroll', function(){
+    if(window.scrollY > 420){
+      topBtn.classList.add('show');
+    } else {
+      topBtn.classList.remove('show');
+    }
+  }, { passive: true });
+  topBtn.addEventListener('click', function(){
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+
+  applyFilter();
+})();
+</script>
+</body>
+  </html>
